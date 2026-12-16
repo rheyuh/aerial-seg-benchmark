@@ -4,7 +4,10 @@ The layer is live (it changes over time), so the snapshot's checksum and retriev
 recorded in a manifest; training and evaluation use the snapshot, never the live service.
 """
 
+import gzip
+import hashlib
 import json
+import shutil
 import urllib.parse
 from datetime import UTC, datetime
 from pathlib import Path
@@ -105,3 +108,29 @@ def save_snapshot(
         "path": str(path),
         "sha256": file_sha256(path),
     }
+
+
+def archive_snapshot(path: Path, archive_dir: Path) -> Path:
+    """Write a byte-for-byte reproducible gzip copy of the snapshot (mtime and name zeroed).
+
+    The archive is committed so the exact labels survive changes to the live layer.
+    Its uncompressed content has the same sha256 as the raw snapshot.
+    """
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    out = archive_dir / f"{path.name}.gz"
+    with (
+        path.open("rb") as src,
+        out.open("wb") as raw,
+        gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as dst,
+    ):
+        shutil.copyfileobj(src, dst)
+    return out
+
+
+def gunzip_sha256(path: Path) -> str:
+    """sha256 of a gzip file's uncompressed content."""
+    digest = hashlib.sha256()
+    with gzip.open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()

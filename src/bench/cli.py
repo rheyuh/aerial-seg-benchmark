@@ -39,7 +39,7 @@ def cmd_verify_imagery(args: argparse.Namespace) -> int:
 
 
 def cmd_outlines(args: argparse.Namespace) -> int:
-    from bench.data.outlines import download_outlines, save_snapshot
+    from bench.data.outlines import archive_snapshot, download_outlines, save_snapshot
 
     cfg = load_config(args.config, DataConfig)
     out = cfg.manifests_dir / OUTLINES_MANIFEST
@@ -47,6 +47,7 @@ def cmd_outlines(args: argparse.Namespace) -> int:
         raise FileExistsError(f"{out} exists; pass --force to take a new snapshot")
     collection = download_outlines(cfg.outlines_layer, cfg.aoi_bounds, cfg.crs)
     entry = save_snapshot(collection, cfg.raw_dir, cfg.outlines_layer, cfg.aoi_bounds, cfg.crs)
+    entry["archive_path"] = str(archive_snapshot(Path(entry["path"]), cfg.manifests_dir))
     out.write_text(json.dumps(entry, indent=1) + "\n")
     print(f"Wrote {entry['count']} outlines to {entry['path']} and {out}")
     return 0

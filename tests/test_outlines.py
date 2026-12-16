@@ -3,7 +3,13 @@ from pathlib import Path
 
 import pytest
 
-from bench.data.outlines import merge_pages, query_params, save_snapshot
+from bench.data.outlines import (
+    archive_snapshot,
+    gunzip_sha256,
+    merge_pages,
+    query_params,
+    save_snapshot,
+)
 from bench.tracking import file_sha256
 
 AOI = (1567000.0, 5177500.0, 1571000.0, 5180500.0)
@@ -74,3 +80,13 @@ def test_save_snapshot_records_checksum(tmp_path: Path) -> None:
     assert entry["count"] == 2
     assert entry["sha256"] == file_sha256(path)
     assert json.loads(path.read_text())["features"][0]["properties"]["OBJECTID"] == 1
+
+
+def test_archive_is_reproducible_and_matches_raw_hash(tmp_path: Path) -> None:
+    raw = tmp_path / "building_outlines_2026-01-01.geojson"
+    raw.write_text(json.dumps(page(1, 2, 3)))
+    first = archive_snapshot(raw, tmp_path / "a")
+    second = archive_snapshot(raw, tmp_path / "b")
+    assert first.name == "building_outlines_2026-01-01.geojson.gz"
+    assert first.read_bytes() == second.read_bytes()  # no timestamp or filename baked in
+    assert gunzip_sha256(first) == file_sha256(raw)

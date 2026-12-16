@@ -1,0 +1,16 @@
+{
+ "source": "LINZ NZ Building Outlines (layer 101290), LINZ ArcGIS Online",
+ "layer_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/ArcGIS/rest/services/LINZ_NZ_Building_Outlines/FeatureServer/0",
+ "retrieved_at": "2026-12-16T05:29:44+00:00",
+ "crs": "EPSG:2193",
+ "aoi_bounds": [
+  1567000.0,
+  5177500.0,
+  1571000.0,
+  5180500.0
+ ],
+ "spatial_rel": "intersects (buildings crossing the AOI edge are included whole)",
+ "count": 11956,
+ "path": "data/raw/building_outlines_2026-12-16.geojson",
+ "sha256": "685aa9a66762b26b2e3a4d3e6120afaf95a563915cf69d3082490a043466d5e2"
+}

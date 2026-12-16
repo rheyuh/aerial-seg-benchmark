@@ -5,14 +5,27 @@
 | Field | Value |
 |---|---|
 | Target class | Buildings (single class) |
-| Imagery | LINZ urban aerial photos, 0.075 m (area and year: TBD in 2.2) |
-| Labels | LINZ NZ Building Outlines (layer 101290) |
-| Source | [LINZ Data Service](https://data.linz.govt.nz/) |
+| Study area | Christchurch, 4 km × 3 km = 12.0 km²: NZTM 1567000–1571000 E, 5177500–5180500 N (`manifests/aoi.geojson`) |
+| Imagery | LINZ Christchurch 0.075m Urban Aerial Photos (2020-2021), RGB, 162 COG tiles read remotely from `s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/` (`manifests/imagery_tiles.json`) |
+| Imagery capture dates | 2020-12-14 to 2021-02-11 |
+| Imagery GSD | 0.075 m (confirmed from the GeoTIFF transform) |
+| Imagery bands | 4 × uint8: RGB + alpha |
+| Labels | LINZ NZ Building Outlines (layer 101290), via LINZ's ArcGIS Online copy; snapshot taken 2026-12-16 (`manifests/outlines.json`) |
+| Label count | 11,956 polygons intersecting the study area, all captured from the 2020-2021 imagery above |
+| Label rules | Smallest outline is exactly 10.0 m², which suggests a 10 m² minimum capture size; traced from the imagery, so likely roof outlines rather than ground footprints (to confirm in 2.3) |
+| Original CRS | NZGD2000 / NZTM 2000 (EPSG:2193) for both imagery and outlines; no reprojection needed |
+| Working CRS | EPSG:2193, metres |
+| Source | [LINZ Data Service](https://data.linz.govt.nz/), [LINZ imagery on AWS](https://registry.opendata.aws/nz-imagery/) |
 | Licence | CC BY 4.0 (imagery and outlines) |
 | Attribution | "Sourced from the LINZ Data Service and licensed for reuse under the CC BY 4.0 licence." |
-| GSD (m/px) | 0.075 (confirm per layer; some layers list a different GSD in metadata) |
-| Capture date | TBD in 2.2 |
-| Working CRS | NZGD2000 / NZTM 2000 (EPSG:2193), metres |
+
+## Reproducing the data
+
+```bash
+python -m bench.cli manifest --config configs/data.yaml        # only if the manifest is missing; --force rebuilds it
+python -m bench.cli verify-imagery --config configs/data.yaml  # raises if LINZ has reprocessed any tile
+python -m bench.cli outlines --config configs/data.yaml        # new outlines snapshot; compare sha256 with manifests/outlines.json
+```
 
 ## Why LINZ
 
@@ -32,14 +45,15 @@ Shortlist considered in issue #5:
 - **0.075 m GSD:** boundary F1 and area error are meaningful, and manual digitising in QGIS is practical.
 - **Trade-off:** more preparation work than a ready-made benchmark (download, clip, check alignment).
 
-## Known risks to check in 2.2
+## Checks done in 2.2
 
-- Building outlines are captured from a specific imagery year; use imagery from the same capture so new or demolished buildings don't show up as label errors.
-- Some 0.075 m layers are still marked draft; avoid those.
-- Outlines may trace roofs or footprints; check alignment against the chosen imagery.
+- **Imagery year matches labels:** 99.8% of Christchurch outlines (100% inside the study area) were captured from the 2020-2021 imagery, so that capture is used instead of 2023.
+- **Not a draft layer:** the collection metadata has `linz:lifecycle: completed`.
+- **Snapshot quality:** 0 invalid or empty geometries; building area median 136 m², 95th percentile 719 m², max 33,806 m².
+- **Still to check in 2.3:** visual alignment of outlines with roofs on a sample of tiles.
 
 ## Layout
 
-- `raw/`: untouched downloads (git-ignored)
+- `raw/`: building outline snapshots (git-ignored); imagery is read remotely, never stored here
 - `processed/`: tiles + COCO annotations (git-ignored)
 - `manifests/`: checksummed file lists and spatial split definitions (committed)

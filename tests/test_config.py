@@ -66,6 +66,7 @@ manifests_dir: data/manifests
 crs: EPSG:2193
 aoi_bounds: [1567000, 5177500, 1571000, 5180500]
 imagery_collection: https://example.com/imagery/collection.json
+outlines_layer: https://example.com/arcgis/rest/services/B/FeatureServer/0
 tile_size: 512
 tile_overlap: 64
 """
@@ -88,6 +89,7 @@ def test_repo_data_config_is_valid() -> None:
         ("EPSG:2193", "EPSG:2227", "expected metres"),  # US survey feet
         ("[1567000, 5177500, 1571000, 5180500]", "[1571000, 5177500, 1567000, 5180500]", "xmin"),
         ("https://example.com/imagery/collection.json", "s3://bucket/collection.json", "https"),
+        ("services/B/FeatureServer/0", "services/B/MapServer/0", "FeatureServer"),
     ],
 )
 def test_data_config_rejects_bad_values(tmp_path: Path, old: str, new: str, field: str) -> None:

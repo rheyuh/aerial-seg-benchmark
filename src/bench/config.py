@@ -26,6 +26,7 @@ class DataConfig(StrictModel):
         description="Study area as (xmin, ymin, xmax, ymax) in `crs` units"
     )
     imagery_collection: str = Field(description="HTTPS URL of the imagery STAC collection.json")
+    outlines_layer: str = Field(description="HTTPS URL of the building outlines ArcGIS layer")
     tile_size: int = Field(gt=0, description="Tile edge length in pixels")
     tile_overlap: int = Field(ge=0, description="Overlap in pixels, used at inference only")
     notes: str = ""
@@ -57,6 +58,13 @@ class DataConfig(StrictModel):
         if not (value.startswith("https://") and value.endswith("/collection.json")):
             raise ValueError("imagery_collection must be an https URL ending in /collection.json")
         return value
+
+    @field_validator("outlines_layer")
+    @classmethod
+    def layer_is_feature_server(cls, value: str) -> str:
+        if not (value.startswith("https://") and "/FeatureServer/" in value):
+            raise ValueError("outlines_layer must be an https ArcGIS FeatureServer layer URL")
+        return value.rstrip("/")
 
 
 class ExperimentConfig(StrictModel):

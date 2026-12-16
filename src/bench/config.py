@@ -7,7 +7,8 @@ from pathlib import Path
 from typing import Any, Literal, TypeVar
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pyproj import CRS
 
 
 class StrictModel(BaseModel):
@@ -15,15 +16,47 @@ class StrictModel(BaseModel):
 
 
 class DataConfig(StrictModel):
-    """Settings for `bench.cli prepare`: reprojection, tiling and splits."""
+    """Settings for `bench.cli prepare`: study area, imagery source, tiling and splits."""
 
     raw_dir: Path
     processed_dir: Path
     manifests_dir: Path
-    crs: str = Field(description="Target projected, metric CRS, e.g. 'EPSG:32750'")
+    crs: str = Field(description="Target projected, metric CRS, e.g. 'EPSG:2193'")
+    aoi_bounds: tuple[float, float, float, float] = Field(
+        description="Study area as (xmin, ymin, xmax, ymax) in `crs` units"
+    )
+    imagery_collection: str = Field(description="HTTPS URL of the imagery STAC collection.json")
     tile_size: int = Field(gt=0, description="Tile edge length in pixels")
     tile_overlap: int = Field(ge=0, description="Overlap in pixels, used at inference only")
     notes: str = ""
+
+    @field_validator("crs")
+    @classmethod
+    def crs_is_projected_metres(cls, value: str) -> str:
+        crs = CRS.from_user_input(value)
+        if not crs.is_projected:
+            raise ValueError(f"{value} is not a projected CRS")
+        units = {axis.unit_name for axis in crs.axis_info}
+        if units != {"metre"}:
+            raise ValueError(f"{value} axis units are {units}, expected metres")
+        return value
+
+    @field_validator("aoi_bounds")
+    @classmethod
+    def bounds_ordered(
+        cls, value: tuple[float, float, float, float]
+    ) -> tuple[float, float, float, float]:
+        xmin, ymin, xmax, ymax = value
+        if not (xmin < xmax and ymin < ymax):
+            raise ValueError(f"aoi_bounds must be (xmin, ymin, xmax, ymax), got {value}")
+        return value
+
+    @field_validator("imagery_collection")
+    @classmethod
+    def collection_is_https_json(cls, value: str) -> str:
+        if not (value.startswith("https://") and value.endswith("/collection.json")):
+            raise ValueError("imagery_collection must be an https URL ending in /collection.json")
+        return value
 
 
 class ExperimentConfig(StrictModel):

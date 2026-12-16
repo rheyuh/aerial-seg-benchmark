@@ -6,6 +6,7 @@ numpy==2.4.6
 rasterio==1.4.4
 geopandas==1.2.1
 shapely==2.2.0
+pyproj==3.7.2
 pycocotools==2.0.11
 mlflow==3.18.1
 pydantic==2.14.4

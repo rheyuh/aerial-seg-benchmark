@@ -59,14 +59,37 @@ def test_non_mapping_yaml_raises(tmp_path: Path) -> None:
         load_config(write(tmp_path, "- just\n- a list\n"), ExperimentConfig)
 
 
-def test_data_config_rejects_negative_overlap(tmp_path: Path) -> None:
-    text = """\
+VALID_DATA = """\
 raw_dir: data/raw
 processed_dir: data/processed
 manifests_dir: data/manifests
-crs: EPSG:32750
+crs: EPSG:2193
+aoi_bounds: [1567000, 5177500, 1571000, 5180500]
+imagery_collection: https://example.com/imagery/collection.json
 tile_size: 512
-tile_overlap: -1
+tile_overlap: 64
 """
-    with pytest.raises(ValidationError, match="tile_overlap"):
-        load_config(write(tmp_path, text), DataConfig)
+
+
+def test_loads_valid_data_config(tmp_path: Path) -> None:
+    cfg = load_config(write(tmp_path, VALID_DATA), DataConfig)
+    assert cfg.aoi_bounds == (1567000, 5177500, 1571000, 5180500)
+
+
+def test_repo_data_config_is_valid() -> None:
+    load_config(Path(__file__).parents[1] / "configs" / "data.yaml", DataConfig)
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "field"),
+    [
+        ("tile_overlap: 64", "tile_overlap: -1", "tile_overlap"),
+        ("EPSG:2193", "EPSG:4326", "not a projected CRS"),  # degrees
+        ("EPSG:2193", "EPSG:2227", "expected metres"),  # US survey feet
+        ("[1567000, 5177500, 1571000, 5180500]", "[1571000, 5177500, 1567000, 5180500]", "xmin"),
+        ("https://example.com/imagery/collection.json", "s3://bucket/collection.json", "https"),
+    ],
+)
+def test_data_config_rejects_bad_values(tmp_path: Path, old: str, new: str, field: str) -> None:
+    with pytest.raises(ValidationError, match=field):
+        load_config(write(tmp_path, VALID_DATA.replace(old, new)), DataConfig)

@@ -1,0 +1,10 @@
+raw_dir: data/raw
+processed_dir: data/processed
+manifests_dir: data/manifests
+crs: EPSG:2193 # NZGD2000 / NZTM 2000, metres
+# Christchurch, 4 km x 3 km: Riccarton, Hagley Park, CBD edge, Addington/Sydenham, Spreydon
+aoi_bounds: [1567000, 5177500, 1571000, 5180500]
+imagery_collection: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021_0.075m/rgb/2193/collection.json
+tile_size: 512
+tile_overlap: 64
+notes: Christchurch 0.075 m urban aerial photos (2020-2021) to match the NZ Building Outlines capture source.

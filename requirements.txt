@@ -1,0 +1,17 @@
+# Core dependencies, pinned. Model-specific packages (ultralytics, SAM2, smp) are added in their own tasks.
+# On a CUDA training machine, install torch/torchvision from the PyTorch CUDA index first, same versions.
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.4.6
+rasterio==1.4.4
+geopandas==1.2.1
+shapely==2.2.0
+pycocotools==2.0.11
+mlflow==3.18.1
+
+# Dev tools
+pytest==9.2.0
+ruff==0.17.7
+
+# This project, installed in editable mode so `import bench` works from src/
+-e .

@@ -21,6 +21,7 @@ data/manifests/*
 
 # Experiment tracking and checkpoints
 mlruns/
+mlflow.db
 checkpoints/
 *.pt
 *.pth

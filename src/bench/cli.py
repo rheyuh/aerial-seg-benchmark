@@ -1,11 +1,40 @@
 """Command-line entry point: `python -m bench.cli <command> --config <file>`."""
 
 import argparse
+import json
 import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from bench.config import DataConfig, ExperimentConfig, load_config
+
+IMAGERY_MANIFEST = "imagery_tiles.json"
+AOI_FILE = "aoi.geojson"
+
+
+def cmd_manifest(args: argparse.Namespace) -> int:
+    from bench.data.imagery import build_manifest, write_aoi
+
+    cfg = load_config(args.config, DataConfig)
+    out = cfg.manifests_dir / IMAGERY_MANIFEST
+    if out.exists() and not args.force:
+        raise FileExistsError(f"{out} exists; pass --force to rebuild it (changes the data hash)")
+    manifest = build_manifest(cfg.imagery_collection, cfg.aoi_bounds, cfg.crs)
+    cfg.manifests_dir.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(manifest, indent=1) + "\n")
+    write_aoi(cfg.manifests_dir / AOI_FILE, cfg.aoi_bounds, cfg.crs)
+    print(f"Wrote {out} ({len(manifest['tiles'])} tiles) and {cfg.manifests_dir / AOI_FILE}")
+    return 0
+
+
+def cmd_verify_imagery(args: argparse.Namespace) -> int:
+    from bench.data.imagery import live_checksums, verify_checksums
+
+    cfg = load_config(args.config, DataConfig)
+    manifest = json.loads((cfg.manifests_dir / IMAGERY_MANIFEST).read_text())
+    verify_checksums(manifest, live_checksums(manifest))
+    print(f"All {len(manifest['tiles'])} tiles match the manifest checksums")
+    return 0
 
 
 def cmd_prepare(args: argparse.Namespace) -> int:
@@ -34,6 +63,8 @@ def cmd_report(args: argparse.Namespace) -> int:
 
 COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str, bool]] = {
     # name: (handler, help text, needs --config)
+    "manifest": (cmd_manifest, "List imagery tiles covering the study area, with checksums", True),
+    "verify-imagery": (cmd_verify_imagery, "Check live imagery checksums match the manifest", True),
     "prepare": (cmd_prepare, "Reproject, tile, split and write COCO annotations", True),
     "train": (cmd_train, "Train a model for one experiment config", True),
     "predict": (cmd_predict, "Predict on test tiles and write COCO JSON", True),
@@ -50,6 +81,9 @@ def build_parser() -> argparse.ArgumentParser:
         if needs_config:
             p.add_argument("--config", type=Path, required=True, help="Path to a YAML config")
         p.set_defaults(handler=handler)
+    sub.choices["manifest"].add_argument(
+        "--force", action="store_true", help="Overwrite an existing manifest"
+    )
     return parser
 
 

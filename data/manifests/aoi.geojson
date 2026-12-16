@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "aoi",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::2193" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "study_area" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 1571000.0, 5177500.0 ], [ 1571000.0, 5180500.0 ], [ 1567000.0, 5180500.0 ], [ 1567000.0, 5177500.0 ], [ 1571000.0, 5177500.0 ] ] ] } }
+]
+}

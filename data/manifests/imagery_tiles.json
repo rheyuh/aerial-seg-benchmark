@@ -1,0 +1,1800 @@
+{
+ "collection": "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021_0.075m/rgb/2193/collection.json",
+ "collection_title": "Christchurch 0.075m Urban Aerial Photos (2020-2021)",
+ "license": "CC-BY-4.0",
+ "temporal_extent": [
+  "2020-12-14T11:00:00Z",
+  "2021-02-11T11:00:00Z"
+ ],
+ "crs": "EPSG:2193",
+ "aoi_bounds": [
+  1567000.0,
+  5177500.0,
+  1571000.0,
+  5180500.0
+ ],
+ "tiles": [
+  {
+   "id": "BX24_500_027013",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027013.tiff",
+   "checksum": "12209bfe65779a0a9b22f1200e093c2725859f326fefed0a292889625cb3cc58069e",
+   "bounds": [
+    1566878.23,
+    5180278.82,
+    1567121.76,
+    5180641.18
+   ]
+  },
+  {
+   "id": "BX24_500_027014",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027014.tiff",
+   "checksum": "1220acee304d04d7c6e3c4200f29b3e054ca223c22a1d6471ef9a48cab5ae3e15ab3",
+   "bounds": [
+    1567118.24,
+    5180278.83,
+    1567361.75,
+    5180641.17
+   ]
+  },
+  {
+   "id": "BX24_500_027015",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027015.tiff",
+   "checksum": "1220a37154f5d60d9e56ac557c4cb563e79ca17e75fdfb5b704ea92a2db11893480a",
+   "bounds": [
+    1567358.25,
+    5180278.84,
+    1567601.74,
+    5180641.17
+   ]
+  },
+  {
+   "id": "BX24_500_027016",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027016.tiff",
+   "checksum": "12201ab460c421aa195ef0cecd3ee5375afadae37236173e73c1400bdf8cda694ed4",
+   "bounds": [
+    1567598.26,
+    5180278.85,
+    1567841.72,
+    5180641.15
+   ]
+  },
+  {
+   "id": "BX24_500_027017",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027017.tiff",
+   "checksum": "1220d83ff45bcd1c9ef97ae8fbc01cf6bab9d6d51029aae3b0c1c6cb1ccb39ef19c0",
+   "bounds": [
+    1567838.28,
+    5180278.86,
+    1568081.71,
+    5180641.14
+   ]
+  },
+  {
+   "id": "BX24_500_027018",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027018.tiff",
+   "checksum": "1220fceb3f4af3e2a825bb5e66d2df30fa4bfc18e49de0cfd4af407878f651ea7c23",
+   "bounds": [
+    1568078.29,
+    5180278.87,
+    1568321.7,
+    5180641.13
+   ]
+  },
+  {
+   "id": "BX24_500_027019",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027019.tiff",
+   "checksum": "122000ac092da87bb1f4de549e3132976a1ef94d6c7a0b633f7770a7507c0561fe79",
+   "bounds": [
+    1568318.3,
+    5180278.87,
+    1568561.69,
+    5180641.13
+   ]
+  },
+  {
+   "id": "BX24_500_027020",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027020.tiff",
+   "checksum": "12209341d1bb6e1889cfb7ba88389d7fb8f4f77b6086ea8ecb1d2ac85b0a5388042b",
+   "bounds": [
+    1568558.31,
+    5180278.88,
+    1568801.67,
+    5180641.12
+   ]
+  },
+  {
+   "id": "BX24_500_027021",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027021.tiff",
+   "checksum": "1220fafd16ea57dda76905beb90e82f512baf88ec486c520688e690f19ad4ac167df",
+   "bounds": [
+    1568798.33,
+    5180278.88,
+    1569041.66,
+    5180641.11
+   ]
+  },
+  {
+   "id": "BX24_500_027022",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027022.tiff",
+   "checksum": "12201454995fe64a36a0086ee1af86394935b07ba4b16cf83656b60609772ad16284",
+   "bounds": [
+    1569038.34,
+    5180278.9,
+    1569281.65,
+    5180641.1
+   ]
+  },
+  {
+   "id": "BX24_500_027023",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027023.tiff",
+   "checksum": "12203a293ba4858e012125f9ac6646ddff05c428a3abae55498cb8317d2874865326",
+   "bounds": [
+    1569278.35,
+    5180278.91,
+    1569521.63,
+    5180641.09
+   ]
+  },
+  {
+   "id": "BX24_500_027024",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027024.tiff",
+   "checksum": "1220f0c85df678a2690c720a15ef3b4afb9888c7fa435052fda1908d875d2887df28",
+   "bounds": [
+    1569518.37,
+    5180278.91,
+    1569761.62,
+    5180641.09
+   ]
+  },
+  {
+   "id": "BX24_500_027025",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027025.tiff",
+   "checksum": "1220959bf3ab15666d3bda66666899a8ca5a34f872a6ac8eed0d98215799820bcd85",
+   "bounds": [
+    1569758.38,
+    5180278.93,
+    1570001.61,
+    5180641.08
+   ]
+  },
+  {
+   "id": "BX24_500_027026",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027026.tiff",
+   "checksum": "12200af6f6cc2b9c504a72cfce7b87ed3636c913c65a1dfbc8689ee0a5db7d761850",
+   "bounds": [
+    1569998.39,
+    5180278.93,
+    1570241.59,
+    5180641.06
+   ]
+  },
+  {
+   "id": "BX24_500_027027",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027027.tiff",
+   "checksum": "1220c050fea6b906be775741331cdc1fcaab3d3165a52e46c878b29bf2fbbec611ec",
+   "bounds": [
+    1570238.41,
+    5180278.94,
+    1570481.58,
+    5180641.06
+   ]
+  },
+  {
+   "id": "BX24_500_027028",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027028.tiff",
+   "checksum": "1220565d4613807710acc9a9939b908daf2f721a5f0299724d6d28f8bc1be490893f",
+   "bounds": [
+    1570478.42,
+    5180278.95,
+    1570721.56,
+    5180641.05
+   ]
+  },
+  {
+   "id": "BX24_500_027029",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027029.tiff",
+   "checksum": "1220b39e2a039bf9b8f286dfe5594dd93c1ed71116f1dab0a6d69bce45dd5a0c14f9",
+   "bounds": [
+    1570718.43,
+    5180278.96,
+    1570961.56,
+    5180641.04
+   ]
+  },
+  {
+   "id": "BX24_500_027030",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_027030.tiff",
+   "checksum": "1220daf08f01335753977b804b0ec63aaa8a8b0b97c1656e397a920a8a64cf67714f",
+   "bounds": [
+    1570958.44,
+    5180278.97,
+    1571201.54,
+    5180641.04
+   ]
+  },
+  {
+   "id": "BX24_500_028013",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028013.tiff",
+   "checksum": "122024807fae5f992afe49825d35b49345af8855982a2c8ab0fdb5ad08a62c6a468b",
+   "bounds": [
+    1566878.22,
+    5179918.82,
+    1567121.76,
+    5180281.17
+   ]
+  },
+  {
+   "id": "BX24_500_028014",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028014.tiff",
+   "checksum": "1220ea922727ad71a498b19b8e5fd0aa00214211e98b3a7e35dafb8cbc1e16214c33",
+   "bounds": [
+    1567118.24,
+    5179918.83,
+    1567361.75,
+    5180281.17
+   ]
+  },
+  {
+   "id": "BX24_500_028015",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028015.tiff",
+   "checksum": "1220cebc270fe466fd4e05c5119ca561d4d016ecf0c6e65e73d471572d41dda5c45a",
+   "bounds": [
+    1567358.25,
+    5179918.84,
+    1567601.73,
+    5180281.16
+   ]
+  },
+  {
+   "id": "BX24_500_028016",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028016.tiff",
+   "checksum": "1220064f830dd00dbb4d6d7ffdd82722777a8f1f9f32e321bf4190168057d0efb5aa",
+   "bounds": [
+    1567598.26,
+    5179918.84,
+    1567841.72,
+    5180281.16
+   ]
+  },
+  {
+   "id": "BX24_500_028017",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028017.tiff",
+   "checksum": "12207e26d5cac752ea2ad6bd0d2574405105415f90100860fff8187f14abe90c2e17",
+   "bounds": [
+    1567838.28,
+    5179918.85,
+    1568081.71,
+    5180281.15
+   ]
+  },
+  {
+   "id": "BX24_500_028018",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028018.tiff",
+   "checksum": "1220e77d7625d847ecc9e3e04d09ea5e6828ca14b12e287a26ab80356c32cad2a58e",
+   "bounds": [
+    1568078.29,
+    5179918.86,
+    1568321.7,
+    5180281.14
+   ]
+  },
+  {
+   "id": "BX24_500_028019",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028019.tiff",
+   "checksum": "12202e92fc7bb7ca5f4d4dedca92b96ebed78a50e8e53e1c1bd87ccc4fd05a37ad5c",
+   "bounds": [
+    1568318.3,
+    5179918.88,
+    1568561.68,
+    5180281.13
+   ]
+  },
+  {
+   "id": "BX24_500_028020",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028020.tiff",
+   "checksum": "1220afa6dc620afdcd3118289519ec4b87b93ecef8a84f819c4046199720482ace38",
+   "bounds": [
+    1568558.32,
+    5179918.88,
+    1568801.67,
+    5180281.12
+   ]
+  },
+  {
+   "id": "BX24_500_028021",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028021.tiff",
+   "checksum": "12201ac9d47afac3e2d878c1a0bee8bac7d7d16782b43142ee03399988b33174268b",
+   "bounds": [
+    1568798.33,
+    5179918.89,
+    1569041.66,
+    5180281.11
+   ]
+  },
+  {
+   "id": "BX24_500_028022",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028022.tiff",
+   "checksum": "122021c0049a80fe79952a60d3f68a432f189ace313051066450049eb541393df16e",
+   "bounds": [
+    1569038.34,
+    5179918.9,
+    1569281.64,
+    5180281.1
+   ]
+  },
+  {
+   "id": "BX24_500_028023",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028023.tiff",
+   "checksum": "12206cd81e04e7c36fbc1480c56bfdb8ccdd7e5cf76b95653cd409819ac14ded567a",
+   "bounds": [
+    1569278.36,
+    5179918.9,
+    1569521.63,
+    5180281.09
+   ]
+  },
+  {
+   "id": "BX24_500_028024",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028024.tiff",
+   "checksum": "12206724c5a66d07706286f25d3bc6d2161d82aecf88cc228b36eb30fb053d5603ec",
+   "bounds": [
+    1569518.37,
+    5179918.92,
+    1569761.62,
+    5180281.08
+   ]
+  },
+  {
+   "id": "BX24_500_028025",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028025.tiff",
+   "checksum": "1220ad0c5e93cd356108aa60d84cc35a627dc1f304f32014972787a75bc91e48afda",
+   "bounds": [
+    1569758.38,
+    5179918.93,
+    1570001.6,
+    5180281.07
+   ]
+  },
+  {
+   "id": "BX24_500_028026",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028026.tiff",
+   "checksum": "12209ae596809608adb9e2574dfc24753a3444fad8fa98f12a53e5683b919b92486f",
+   "bounds": [
+    1569998.39,
+    5179918.93,
+    1570241.59,
+    5180281.07
+   ]
+  },
+  {
+   "id": "BX24_500_028027",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028027.tiff",
+   "checksum": "12208e2e2ed05f0f6f20bf17b03b0a4b80f7e9a3c9e3c3a225872e013fe3eb40bc10",
+   "bounds": [
+    1570238.41,
+    5179918.95,
+    1570481.58,
+    5180281.05
+   ]
+  },
+  {
+   "id": "BX24_500_028028",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028028.tiff",
+   "checksum": "1220d5691fb8876155b434fdcc668653a8b305f15b1f3fa9f445ac80a13b8886f680",
+   "bounds": [
+    1570478.42,
+    5179918.95,
+    1570721.57,
+    5180281.05
+   ]
+  },
+  {
+   "id": "BX24_500_028029",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028029.tiff",
+   "checksum": "12209a59ee5d49fc33c6a1c850862b30b13d86852c25bfa98f100529e7a3275fc6d5",
+   "bounds": [
+    1570718.43,
+    5179918.96,
+    1570961.55,
+    5180281.04
+   ]
+  },
+  {
+   "id": "BX24_500_028030",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_028030.tiff",
+   "checksum": "12208699a1f44c84f87c6abcdd3c46f91c69db899b09eb2c1716370331d40bb5b177",
+   "bounds": [
+    1570958.45,
+    5179918.96,
+    1571201.54,
+    5180281.03
+   ]
+  },
+  {
+   "id": "BX24_500_029013",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029013.tiff",
+   "checksum": "1220c40b259096d83a44ca937ccb4de46e05d5e73b4f45e41b0dbd4d540cb5a1a315",
+   "bounds": [
+    1566878.23,
+    5179558.82,
+    1567121.76,
+    5179921.18
+   ]
+  },
+  {
+   "id": "BX24_500_029014",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029014.tiff",
+   "checksum": "1220cff73f8324adf7b0324c1151d9563833214bc74dffa4bda86a8c72c22317adf2",
+   "bounds": [
+    1567118.24,
+    5179558.83,
+    1567361.75,
+    5179921.17
+   ]
+  },
+  {
+   "id": "BX24_500_029015",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029015.tiff",
+   "checksum": "122026024918cbe8d3b55c20a19416e0c8162cde840df27ae7d0a2a89e92642ce28f",
+   "bounds": [
+    1567358.25,
+    5179558.84,
+    1567601.73,
+    5179921.17
+   ]
+  },
+  {
+   "id": "BX24_500_029016",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029016.tiff",
+   "checksum": "1220082ff1fbc1f4c72c1c80d50e13348df5dddb63dccca991f72b5a8722661b19e2",
+   "bounds": [
+    1567598.27,
+    5179558.85,
+    1567841.73,
+    5179921.15
+   ]
+  },
+  {
+   "id": "BX24_500_029017",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029017.tiff",
+   "checksum": "12208a1619f22e40cef090163fd9e48b33d4c87488e1bdce2989d151d098abb57e1d",
+   "bounds": [
+    1567838.27,
+    5179558.86,
+    1568081.71,
+    5179921.14
+   ]
+  },
+  {
+   "id": "BX24_500_029018",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029018.tiff",
+   "checksum": "122015b32969ddda3f730de8c9d81a55560945c96ce8c7d7b84f21415a46d3bd2cfb",
+   "bounds": [
+    1568078.29,
+    5179558.86,
+    1568321.7,
+    5179921.13
+   ]
+  },
+  {
+   "id": "BX24_500_029019",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029019.tiff",
+   "checksum": "1220c01b1138ec8ec47a1f88b0e9b0e8becbd0e497277dfbbaf525369597a7e0aba6",
+   "bounds": [
+    1568318.3,
+    5179558.87,
+    1568561.68,
+    5179921.13
+   ]
+  },
+  {
+   "id": "BX24_500_029020",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029020.tiff",
+   "checksum": "1220fe52523bcb1cdb5577ebb0f040a473b81f035cdedb5b40e31efeaf42762bc2ca",
+   "bounds": [
+    1568558.32,
+    5179558.88,
+    1568801.67,
+    5179921.12
+   ]
+  },
+  {
+   "id": "BX24_500_029021",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029021.tiff",
+   "checksum": "1220c4ff46006b0eefec8d5b45038b6b1864068dac0f862cc23e631d8526bfccb2b9",
+   "bounds": [
+    1568798.33,
+    5179558.89,
+    1569041.65,
+    5179921.11
+   ]
+  },
+  {
+   "id": "BX24_500_029022",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029022.tiff",
+   "checksum": "1220c25c3caf4f7aa7895de2713d75dd4bd05371cf0c6bbfe804f4939b4284874aff",
+   "bounds": [
+    1569038.34,
+    5179558.9,
+    1569281.65,
+    5179921.1
+   ]
+  },
+  {
+   "id": "BX24_500_029023",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029023.tiff",
+   "checksum": "1220e871c074371f2a39782d4064b1498c8e022f0ec4338fa2368d6e8b30a7f8d22c",
+   "bounds": [
+    1569278.35,
+    5179558.91,
+    1569521.63,
+    5179921.1
+   ]
+  },
+  {
+   "id": "BX24_500_029024",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029024.tiff",
+   "checksum": "1220a55780b64e2513372122e4058bcfac671fab4978c2e038a872da11cf2a5e4a34",
+   "bounds": [
+    1569518.37,
+    5179558.91,
+    1569761.62,
+    5179921.08
+   ]
+  },
+  {
+   "id": "BX24_500_029025",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029025.tiff",
+   "checksum": "12204ca417ad00b257e6b16455a62a01b0aee58d58a92bf87793ea2d46009b85355e",
+   "bounds": [
+    1569758.38,
+    5179558.92,
+    1570001.6,
+    5179921.08
+   ]
+  },
+  {
+   "id": "BX24_500_029026",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029026.tiff",
+   "checksum": "1220058ad3374c8572ba00a88edb5957735fa477450d1e8e885dfb6689890ae8caae",
+   "bounds": [
+    1569998.4,
+    5179558.93,
+    1570241.6,
+    5179921.07
+   ]
+  },
+  {
+   "id": "BX24_500_029027",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029027.tiff",
+   "checksum": "1220a821189c42d071202c905cce1de03a632e6bfb576dddbc574d8373a7982117f1",
+   "bounds": [
+    1570238.4,
+    5179558.94,
+    1570481.58,
+    5179921.06
+   ]
+  },
+  {
+   "id": "BX24_500_029028",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029028.tiff",
+   "checksum": "1220d0586d28eecd3e7ac2aabb849a3afd775b41577bfc48df884ae379be996824f3",
+   "bounds": [
+    1570478.42,
+    5179558.95,
+    1570721.57,
+    5179921.05
+   ]
+  },
+  {
+   "id": "BX24_500_029029",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029029.tiff",
+   "checksum": "12200fba5e9cfcaac479dfc5534cd45ecceeb5d99131d69b31a841a6c56016b479e1",
+   "bounds": [
+    1570718.43,
+    5179558.96,
+    1570961.56,
+    5179921.04
+   ]
+  },
+  {
+   "id": "BX24_500_029030",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_029030.tiff",
+   "checksum": "12209bb32dfc0098116f963977d8948d0699c95aaa3053308e4c466f6020d3b3422a",
+   "bounds": [
+    1570958.44,
+    5179558.97,
+    1571201.54,
+    5179921.03
+   ]
+  },
+  {
+   "id": "BX24_500_030013",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030013.tiff",
+   "checksum": "12201e63c09202d8a57e0993000ae6de35251a638ffa2fdf0d314b8a13054b228003",
+   "bounds": [
+    1566878.23,
+    5179198.82,
+    1567121.76,
+    5179561.18
+   ]
+  },
+  {
+   "id": "BX24_500_030014",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030014.tiff",
+   "checksum": "122080c57ae36e4435372ae211cc1af4ea9b205a4506b77895d6a699df1a3312ae13",
+   "bounds": [
+    1567118.24,
+    5179198.83,
+    1567361.75,
+    5179561.16
+   ]
+  },
+  {
+   "id": "BX24_500_030015",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030015.tiff",
+   "checksum": "12208d8c8d5290712fd60d4b88cb9b126e367b8a2344d2af22fa2eaeef5088e44be7",
+   "bounds": [
+    1567358.26,
+    5179198.84,
+    1567601.74,
+    5179561.16
+   ]
+  },
+  {
+   "id": "BX24_500_030016",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030016.tiff",
+   "checksum": "1220cf34d357f6c9a663a1aedeccbc362328dee6ee29f62786dc21d310f4185cdd64",
+   "bounds": [
+    1567598.27,
+    5179198.84,
+    1567841.72,
+    5179561.16
+   ]
+  },
+  {
+   "id": "BX24_500_030017",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030017.tiff",
+   "checksum": "122062207057f586ab6ccf6dd9c96891dbdb4594d738727ab5e45302478d83c1be3a",
+   "bounds": [
+    1567838.28,
+    5179198.85,
+    1568081.71,
+    5179561.15
+   ]
+  },
+  {
+   "id": "BX24_500_030018",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030018.tiff",
+   "checksum": "1220f6f1dc3f8e8a194ae40feba8eade7ec79af8afc185d83a729163d5e3364b78ef",
+   "bounds": [
+    1568078.29,
+    5179198.86,
+    1568321.7,
+    5179561.14
+   ]
+  },
+  {
+   "id": "BX24_500_030019",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030019.tiff",
+   "checksum": "1220994eb15f289d0ae34ec5829444a2af399dab52fc99acc30c5f2f16b3f14db076",
+   "bounds": [
+    1568318.3,
+    5179198.87,
+    1568561.69,
+    5179561.12
+   ]
+  },
+  {
+   "id": "BX24_500_030020",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030020.tiff",
+   "checksum": "12202f58ff7724228843ebd12d128f9807f571ddd129318f7396866e2b21f45c9d0b",
+   "bounds": [
+    1568558.31,
+    5179198.88,
+    1568801.67,
+    5179561.12
+   ]
+  },
+  {
+   "id": "BX24_500_030021",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030021.tiff",
+   "checksum": "122086735966008ce35cbe071081830fd5e7c6ec2913947b47ed6e9caec9edb39564",
+   "bounds": [
+    1568798.33,
+    5179198.89,
+    1569041.66,
+    5179561.11
+   ]
+  },
+  {
+   "id": "BX24_500_030022",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030022.tiff",
+   "checksum": "12207a0387e0c60eeb8e30fdc79336c633a1b1961479551a54f868c64bd1bc7cd61b",
+   "bounds": [
+    1569038.34,
+    5179198.9,
+    1569281.65,
+    5179561.1
+   ]
+  },
+  {
+   "id": "BX24_500_030023",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030023.tiff",
+   "checksum": "12209c49618b96ab7809b96ee78205b26be6f2dd756fbcb63eb3769c9a1e2495de12",
+   "bounds": [
+    1569278.35,
+    5179198.9,
+    1569521.63,
+    5179561.09
+   ]
+  },
+  {
+   "id": "BX24_500_030024",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030024.tiff",
+   "checksum": "12208e7a54d3f44f8ae8904db9540eb4e93a6506c398c8f152e3e91aca8ca1a12397",
+   "bounds": [
+    1569518.37,
+    5179198.92,
+    1569761.62,
+    5179561.09
+   ]
+  },
+  {
+   "id": "BX24_500_030025",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030025.tiff",
+   "checksum": "1220473732ef3eb80a22222c9d4e43d7eca62230c5224c2f28530141aec2422a4832",
+   "bounds": [
+    1569758.38,
+    5179198.93,
+    1570001.61,
+    5179561.07
+   ]
+  },
+  {
+   "id": "BX24_500_030026",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030026.tiff",
+   "checksum": "12206bf9c32e7bf452fe6e4db7454791408726af3b3f3c8b58ccccd469ab0da86408",
+   "bounds": [
+    1569998.4,
+    5179198.94,
+    1570241.59,
+    5179561.06
+   ]
+  },
+  {
+   "id": "BX24_500_030027",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030027.tiff",
+   "checksum": "1220851183e7558ab055ebfab3b2c61c3b00fa64096a39362eb796c107608716a2c5",
+   "bounds": [
+    1570238.41,
+    5179198.94,
+    1570481.58,
+    5179561.06
+   ]
+  },
+  {
+   "id": "BX24_500_030028",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030028.tiff",
+   "checksum": "12209041d8451a5c415392e0257760a996419783a2699e3e35cf951f8deb486e4dc8",
+   "bounds": [
+    1570478.42,
+    5179198.95,
+    1570721.57,
+    5179561.05
+   ]
+  },
+  {
+   "id": "BX24_500_030029",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030029.tiff",
+   "checksum": "122024e896ec639415aae07db8e8a35d865659d4fa2803f19647d1e274bcf1ccf87d",
+   "bounds": [
+    1570718.43,
+    5179198.96,
+    1570961.55,
+    5179561.04
+   ]
+  },
+  {
+   "id": "BX24_500_030030",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_030030.tiff",
+   "checksum": "12208856fbd9c3903412781fff58d13bac6be584f3ebcb3be90c5b2e6d0eee107242",
+   "bounds": [
+    1570958.45,
+    5179198.97,
+    1571201.54,
+    5179561.04
+   ]
+  },
+  {
+   "id": "BX24_500_031013",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031013.tiff",
+   "checksum": "12203b7b77689e7f69f55cde9d2079ba5d0e82090224682fae9ed1964d57f02307c9",
+   "bounds": [
+    1566878.22,
+    5178838.83,
+    1567121.76,
+    5179201.18
+   ]
+  },
+  {
+   "id": "BX24_500_031014",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031014.tiff",
+   "checksum": "122075fd9e3d206ebc0a3b6c5fea1d373491454291376b33c5eeb7878f6344726658",
+   "bounds": [
+    1567118.24,
+    5178838.83,
+    1567361.75,
+    5179201.17
+   ]
+  },
+  {
+   "id": "BX24_500_031015",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031015.tiff",
+   "checksum": "1220a4478ebc71ced1abf9c2c5466a2b8a4e362edc6fa01c002dee8437aa8ec93c65",
+   "bounds": [
+    1567358.25,
+    5178838.84,
+    1567601.74,
+    5179201.17
+   ]
+  },
+  {
+   "id": "BX24_500_031016",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031016.tiff",
+   "checksum": "1220f59deb8571b25323e8234226e66a1f89f652d624ea38d01e18f3ea1bb182d1bf",
+   "bounds": [
+    1567598.26,
+    5178838.85,
+    1567841.72,
+    5179201.15
+   ]
+  },
+  {
+   "id": "BX24_500_031017",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031017.tiff",
+   "checksum": "1220953d046385c5c7e6cca45766a1f84eb38f4ff35a821d238c2dd6a29679830753",
+   "bounds": [
+    1567838.28,
+    5178838.86,
+    1568081.71,
+    5179201.14
+   ]
+  },
+  {
+   "id": "BX24_500_031018",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031018.tiff",
+   "checksum": "12202338714d0163c2582325fea210ff3b9a2155e83db331141f97c98e1dd2efb0e4",
+   "bounds": [
+    1568078.29,
+    5178838.86,
+    1568321.7,
+    5179201.13
+   ]
+  },
+  {
+   "id": "BX24_500_031019",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031019.tiff",
+   "checksum": "12203797cb6f4288c559e8dda38841dd8b9cdd02ad38097c37678367579ca38780a4",
+   "bounds": [
+    1568318.3,
+    5178838.87,
+    1568561.68,
+    5179201.13
+   ]
+  },
+  {
+   "id": "BX24_500_031020",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031020.tiff",
+   "checksum": "1220f16f10707927d51efe565cb094dec55f4873e0094b61e8131f4ac13cc6c51617",
+   "bounds": [
+    1568558.32,
+    5178838.88,
+    1568801.68,
+    5179201.11
+   ]
+  },
+  {
+   "id": "BX24_500_031021",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031021.tiff",
+   "checksum": "12200e475fa54138b00bf04d189e5027cf894266f9596b6c8b1be1a5a57600cf5bc9",
+   "bounds": [
+    1568798.33,
+    5178838.89,
+    1569041.66,
+    5179201.11
+   ]
+  },
+  {
+   "id": "BX24_500_031022",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031022.tiff",
+   "checksum": "122077353f97157638b14c6036880cc7910a321761b6ff247257654e672e8407658a",
+   "bounds": [
+    1569038.34,
+    5178838.9,
+    1569281.64,
+    5179201.1
+   ]
+  },
+  {
+   "id": "BX24_500_031023",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031023.tiff",
+   "checksum": "1220a0f38660b0d2d0cd44bf35c38b5eaa66839e228bcf6504ae55220fa7651096a3",
+   "bounds": [
+    1569278.36,
+    5178838.91,
+    1569521.64,
+    5179201.1
+   ]
+  },
+  {
+   "id": "BX24_500_031024",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031024.tiff",
+   "checksum": "122057fbc5660fd899daffe4339c961297b4b0c4a945603b6d96b114e8c9f78f9b88",
+   "bounds": [
+    1569518.37,
+    5178838.92,
+    1569761.62,
+    5179201.08
+   ]
+  },
+  {
+   "id": "BX24_500_031025",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031025.tiff",
+   "checksum": "122004a152c08c00869780ee522162ed9ff6cc51fab31fa4eccedc06dd90f9236da1",
+   "bounds": [
+    1569758.38,
+    5178838.92,
+    1570001.61,
+    5179201.08
+   ]
+  },
+  {
+   "id": "BX24_500_031026",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031026.tiff",
+   "checksum": "122003f008ba558f25057384d3bd052944307a42eb6768e815594cae9becc4503a38",
+   "bounds": [
+    1569998.4,
+    5178838.93,
+    1570241.59,
+    5179201.07
+   ]
+  },
+  {
+   "id": "BX24_500_031027",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031027.tiff",
+   "checksum": "1220e8acebb9eb2b15e464d7551d6d3debafdbd2c521f2e4a66a776002968d77a880",
+   "bounds": [
+    1570238.41,
+    5178838.94,
+    1570481.59,
+    5179201.06
+   ]
+  },
+  {
+   "id": "BX24_500_031028",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031028.tiff",
+   "checksum": "122068623cb78519a2a297b8ea80b93d77e975a113eeee42f6cf7116662e60f8da19",
+   "bounds": [
+    1570478.42,
+    5178838.95,
+    1570721.57,
+    5179201.05
+   ]
+  },
+  {
+   "id": "BX24_500_031029",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031029.tiff",
+   "checksum": "12201822c55963b401d91a197f017a6e7b54e77ccf2513c4d34b88653f246b4b2ff5",
+   "bounds": [
+    1570718.43,
+    5178838.95,
+    1570961.56,
+    5179201.04
+   ]
+  },
+  {
+   "id": "BX24_500_031030",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_031030.tiff",
+   "checksum": "1220b88d3ee03d6bb3a7dbe7fc7eda98a43bf5862bb292f447d79f2f0694e8f18f19",
+   "bounds": [
+    1570958.44,
+    5178838.96,
+    1571201.54,
+    5179201.03
+   ]
+  },
+  {
+   "id": "BX24_500_032013",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032013.tiff",
+   "checksum": "1220be64ffff4e4011e9d227a1674d1baf448664618de082088a7dc5bb077e192278",
+   "bounds": [
+    1566878.23,
+    5178478.82,
+    1567121.76,
+    5178841.18
+   ]
+  },
+  {
+   "id": "BX24_500_032014",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032014.tiff",
+   "checksum": "12209e99b38bba126b0ea4289402655dd5f6a7dd870121848332ecf29f72fdeb5540",
+   "bounds": [
+    1567118.24,
+    5178478.83,
+    1567361.75,
+    5178841.17
+   ]
+  },
+  {
+   "id": "BX24_500_032015",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032015.tiff",
+   "checksum": "1220e662fc68077b9908aaa138d0e34947c3808b20c2b3f38d01ce7b33894d6fd862",
+   "bounds": [
+    1567358.25,
+    5178478.84,
+    1567601.74,
+    5178841.16
+   ]
+  },
+  {
+   "id": "BX24_500_032016",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032016.tiff",
+   "checksum": "1220b88be2078df303ba2e36a7619f31c1a7d1f393480c0d866c7d2de924f6a22075",
+   "bounds": [
+    1567598.26,
+    5178478.84,
+    1567841.72,
+    5178841.16
+   ]
+  },
+  {
+   "id": "BX24_500_032017",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032017.tiff",
+   "checksum": "1220a2e463d3d6b8c7494cfde9e54a6d62b5e9bb8909ba91da62300f6718e4149302",
+   "bounds": [
+    1567838.28,
+    5178478.85,
+    1568081.71,
+    5178841.15
+   ]
+  },
+  {
+   "id": "BX24_500_032018",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032018.tiff",
+   "checksum": "122025fa786a2e167aeed1b56f566b7e1695e77992fe3755fb723df6d49223f0a1aa",
+   "bounds": [
+    1568078.29,
+    5178478.86,
+    1568321.7,
+    5178841.14
+   ]
+  },
+  {
+   "id": "BX24_500_032019",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032019.tiff",
+   "checksum": "1220e4e949b83abec3e9c254bf47db78e4053eb33f4815d3ff64a640dfe758f905d0",
+   "bounds": [
+    1568318.31,
+    5178478.88,
+    1568561.69,
+    5178841.12
+   ]
+  },
+  {
+   "id": "BX24_500_032020",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032020.tiff",
+   "checksum": "12207835c436d150040785c5321401d5c257193be33dce49cc10e967cf75f05c70b1",
+   "bounds": [
+    1568558.31,
+    5178478.88,
+    1568801.67,
+    5178841.12
+   ]
+  },
+  {
+   "id": "BX24_500_032021",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032021.tiff",
+   "checksum": "1220e35a8f3a7d323a2fd8ab442a849f17e8d9302151388ce10951454de7fbf4caf5",
+   "bounds": [
+    1568798.33,
+    5178478.89,
+    1569041.66,
+    5178841.11
+   ]
+  },
+  {
+   "id": "BX24_500_032022",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032022.tiff",
+   "checksum": "1220e64267f5d027dd6970c2c961d48463caefc4f761626edb5cafde7f5f45344cfb",
+   "bounds": [
+    1569038.34,
+    5178478.9,
+    1569281.65,
+    5178841.1
+   ]
+  },
+  {
+   "id": "BX24_500_032023",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032023.tiff",
+   "checksum": "1220dbccb9a0ae82264614050d4123e2d67a7d7fe08d265c26757aef092d3f618a80",
+   "bounds": [
+    1569278.36,
+    5178478.91,
+    1569521.64,
+    5178841.09
+   ]
+  },
+  {
+   "id": "BX24_500_032024",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032024.tiff",
+   "checksum": "12204a6429112321c0c654faccf9d18aa6ced8b30d6c113af11abd105c2f54d392c9",
+   "bounds": [
+    1569518.36,
+    5178478.92,
+    1569761.62,
+    5178841.09
+   ]
+  },
+  {
+   "id": "BX24_500_032025",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032025.tiff",
+   "checksum": "1220d1bd3b0fc62f441c207df44c130c90ecfcbab8438c6d806dba7e484ece859f29",
+   "bounds": [
+    1569758.38,
+    5178478.93,
+    1570001.61,
+    5178841.08
+   ]
+  },
+  {
+   "id": "BX24_500_032026",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032026.tiff",
+   "checksum": "12201ef6aaaf2559937ed6de9139e71f872b197ca4ebec0409da694aa513aa513941",
+   "bounds": [
+    1569998.39,
+    5178478.94,
+    1570241.6,
+    5178841.07
+   ]
+  },
+  {
+   "id": "BX24_500_032027",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032027.tiff",
+   "checksum": "1220780bcc7d23cb230c4dcbf404a074ce542dc74183f8916cd29d1352b9aac385d5",
+   "bounds": [
+    1570238.4,
+    5178478.94,
+    1570481.58,
+    5178841.06
+   ]
+  },
+  {
+   "id": "BX24_500_032028",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032028.tiff",
+   "checksum": "1220ec93d7066fd4bca236b4881b55819aba9ac9f1455a96a455361135f8e21c1e34",
+   "bounds": [
+    1570478.42,
+    5178478.95,
+    1570721.57,
+    5178841.05
+   ]
+  },
+  {
+   "id": "BX24_500_032029",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032029.tiff",
+   "checksum": "1220ca6c3e92910e83e4746ae22c582ecc738d7bfc6f6093a10827ece9bdb61a770f",
+   "bounds": [
+    1570718.43,
+    5178478.96,
+    1570961.56,
+    5178841.04
+   ]
+  },
+  {
+   "id": "BX24_500_032030",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_032030.tiff",
+   "checksum": "12205181a8a424954b0d683040c7b4a4973d3330274931201acf7837f996390e5b87",
+   "bounds": [
+    1570958.44,
+    5178478.97,
+    1571201.54,
+    5178841.03
+   ]
+  },
+  {
+   "id": "BX24_500_033013",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033013.tiff",
+   "checksum": "12208a6a8a8386d72a651588add54508fd70752dc010e9f03e040f25b16f65f7ce21",
+   "bounds": [
+    1566878.23,
+    5178118.82,
+    1567121.76,
+    5178481.18
+   ]
+  },
+  {
+   "id": "BX24_500_033014",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033014.tiff",
+   "checksum": "1220968679cfc46e8da93919712c184670de9676b678cbf5c7f7b59387ca1c7bce0a",
+   "bounds": [
+    1567118.24,
+    5178118.83,
+    1567361.75,
+    5178481.17
+   ]
+  },
+  {
+   "id": "BX24_500_033015",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033015.tiff",
+   "checksum": "12209bdd63a915c45327fe5a07a5ca474794c8e1ceb4af3232018b2cffcfa6163538",
+   "bounds": [
+    1567358.25,
+    5178118.84,
+    1567601.74,
+    5178481.16
+   ]
+  },
+  {
+   "id": "BX24_500_033016",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033016.tiff",
+   "checksum": "1220c0704bf698fbf49f01dc8facca867ea872d591e649e9e3032bb5bde5646e913f",
+   "bounds": [
+    1567598.26,
+    5178118.85,
+    1567841.73,
+    5178481.15
+   ]
+  },
+  {
+   "id": "BX24_500_033017",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033017.tiff",
+   "checksum": "12203977ed3bc90561d2bd6d337a12befa23207de7419ed7d69c9c6e44d7ad96f3ef",
+   "bounds": [
+    1567838.27,
+    5178118.86,
+    1568081.71,
+    5178481.14
+   ]
+  },
+  {
+   "id": "BX24_500_033018",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033018.tiff",
+   "checksum": "12206e045bbdcde0612ceb28a292e7d64db60004e48a34ea5bf39b6d1b2a2bad1679",
+   "bounds": [
+    1568078.29,
+    5178118.87,
+    1568321.7,
+    5178481.13
+   ]
+  },
+  {
+   "id": "BX24_500_033019",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033019.tiff",
+   "checksum": "1220dff0b51f9b1f8ef614aa45ab20584b2a18003934456054c966033458e848fae5",
+   "bounds": [
+    1568318.3,
+    5178118.87,
+    1568561.68,
+    5178481.13
+   ]
+  },
+  {
+   "id": "BX24_500_033020",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033020.tiff",
+   "checksum": "1220958898479e3439a660e427656dea3b9913ecaa4e526bc7b1abf1bb310143b8d0",
+   "bounds": [
+    1568558.32,
+    5178118.88,
+    1568801.67,
+    5178481.12
+   ]
+  },
+  {
+   "id": "BX24_500_033021",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033021.tiff",
+   "checksum": "122072cc622e780723e24e69d48931967551969d6f4db77ebe451b5aa745cab0ac77",
+   "bounds": [
+    1568798.33,
+    5178118.89,
+    1569041.66,
+    5178481.11
+   ]
+  },
+  {
+   "id": "BX24_500_033022",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033022.tiff",
+   "checksum": "12203cd53d887c54bbf1355fcb72e5c712f3fc5548fa7bde1baea8031035ba015d22",
+   "bounds": [
+    1569038.34,
+    5178118.9,
+    1569281.65,
+    5178481.1
+   ]
+  },
+  {
+   "id": "BX24_500_033023",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033023.tiff",
+   "checksum": "122084767d43576a5d2f6e700164600f96ceb3756e16dfd2aab9ac1e08de455765a3",
+   "bounds": [
+    1569278.35,
+    5178118.91,
+    1569521.63,
+    5178481.1
+   ]
+  },
+  {
+   "id": "BX24_500_033024",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033024.tiff",
+   "checksum": "12203fa1fc82a66609f1a5aef80d1c4e09696084bab5444c893aca0902a5191b46cd",
+   "bounds": [
+    1569518.36,
+    5178118.92,
+    1569761.62,
+    5178481.08
+   ]
+  },
+  {
+   "id": "BX24_500_033025",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033025.tiff",
+   "checksum": "12203e0b7dec79a09621360841a5655a0dfba58fabb864ba1a240392669541595fac",
+   "bounds": [
+    1569758.38,
+    5178118.92,
+    1570001.61,
+    5178481.08
+   ]
+  },
+  {
+   "id": "BX24_500_033026",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033026.tiff",
+   "checksum": "122045ae65c20b2ea9a9226c7979a6378670ec257dc5ee63db57022cadb9f30596c3",
+   "bounds": [
+    1569998.39,
+    5178118.93,
+    1570241.59,
+    5178481.07
+   ]
+  },
+  {
+   "id": "BX24_500_033027",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033027.tiff",
+   "checksum": "122092d9575f85c264aec68f13e15741fd9fb50f50bff07a959940214318c455fb4f",
+   "bounds": [
+    1570238.41,
+    5178118.95,
+    1570481.58,
+    5178481.06
+   ]
+  },
+  {
+   "id": "BX24_500_033028",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033028.tiff",
+   "checksum": "1220732eff230e0a8d46597b8e0de4b9feb53c2905ff5b88a494d7c2936c85a32f2e",
+   "bounds": [
+    1570478.42,
+    5178118.95,
+    1570721.57,
+    5178481.05
+   ]
+  },
+  {
+   "id": "BX24_500_033029",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033029.tiff",
+   "checksum": "1220013b7f61e8b3e527fa9e852c5c861d5ef6201b757574d9d7071d8b81bc827f94",
+   "bounds": [
+    1570718.43,
+    5178118.96,
+    1570961.55,
+    5178481.05
+   ]
+  },
+  {
+   "id": "BX24_500_033030",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_033030.tiff",
+   "checksum": "1220d05ef1e9e984ff34df03b261ca167e64c52c3624960df34de28bf7ea38761558",
+   "bounds": [
+    1570958.45,
+    5178118.96,
+    1571201.54,
+    5178481.04
+   ]
+  },
+  {
+   "id": "BX24_500_034013",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034013.tiff",
+   "checksum": "12209be39554c6295bbc7c6c34f8f63774da7274c7bfc98e5b2ab04000aae32c3fd6",
+   "bounds": [
+    1566878.22,
+    5177758.82,
+    1567121.76,
+    5178121.18
+   ]
+  },
+  {
+   "id": "BX24_500_034014",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034014.tiff",
+   "checksum": "1220041510cc16b8810ee81c8a773770b5bef9ae7a7ea7f440ca31a249634355bcb4",
+   "bounds": [
+    1567118.24,
+    5177758.83,
+    1567361.75,
+    5178121.17
+   ]
+  },
+  {
+   "id": "BX24_500_034015",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034015.tiff",
+   "checksum": "122010efb6bead09735c9bba2d4a1e530f8d3a1c206ba2bc6b9885597efe5c81c044",
+   "bounds": [
+    1567358.25,
+    5177758.83,
+    1567601.74,
+    5178121.16
+   ]
+  },
+  {
+   "id": "BX24_500_034016",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034016.tiff",
+   "checksum": "1220a01e55056da0631ce79e5eee37e5332a924575c3de01c7972c4c17b624060212",
+   "bounds": [
+    1567598.26,
+    5177758.85,
+    1567841.72,
+    5178121.16
+   ]
+  },
+  {
+   "id": "BX24_500_034017",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034017.tiff",
+   "checksum": "12200d59b004be552201a344de233834f3d2091d4490aa599a4a3d3bc183ad90d7e9",
+   "bounds": [
+    1567838.28,
+    5177758.85,
+    1568081.71,
+    5178121.15
+   ]
+  },
+  {
+   "id": "BX24_500_034018",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034018.tiff",
+   "checksum": "12201a0e44a4088f91d0a47f3a5b68e69a1662ef19cbd5f8a71eca8606c51f1a974d",
+   "bounds": [
+    1568078.29,
+    5177758.86,
+    1568321.69,
+    5178121.14
+   ]
+  },
+  {
+   "id": "BX24_500_034019",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034019.tiff",
+   "checksum": "1220a45e29396f47ac6b1e44cb01c5b65c1e4f245866fda9ecc09d439888d9cd0fa3",
+   "bounds": [
+    1568318.3,
+    5177758.88,
+    1568561.69,
+    5178121.13
+   ]
+  },
+  {
+   "id": "BX24_500_034020",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034020.tiff",
+   "checksum": "12200f826d29d42f26d6e51a61b58f7cd8bf341f53d3e0dedd85a39e9cf49c8f85b6",
+   "bounds": [
+    1568558.32,
+    5177758.88,
+    1568801.67,
+    5178121.12
+   ]
+  },
+  {
+   "id": "BX24_500_034021",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034021.tiff",
+   "checksum": "1220bcd1418ff81e5a4261ea670689f633aa4820ca15c51637269e54ca56dba58db6",
+   "bounds": [
+    1568798.33,
+    5177758.89,
+    1569041.66,
+    5178121.11
+   ]
+  },
+  {
+   "id": "BX24_500_034022",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034022.tiff",
+   "checksum": "1220b8495c8050fae9c10c8566caf1582359dc093fe2dd14936e7af0b5453af9fab7",
+   "bounds": [
+    1569038.34,
+    5177758.9,
+    1569281.65,
+    5178121.1
+   ]
+  },
+  {
+   "id": "BX24_500_034023",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034023.tiff",
+   "checksum": "1220529e7c032483ecef26301b215caf6a395affec40416a286ace962a3b2b4fb6dc",
+   "bounds": [
+    1569278.35,
+    5177758.9,
+    1569521.63,
+    5178121.09
+   ]
+  },
+  {
+   "id": "BX24_500_034024",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034024.tiff",
+   "checksum": "1220f91bab87e81db1ea0c26580646468d7f876b8f1d3fb09342c58302e938b42e88",
+   "bounds": [
+    1569518.37,
+    5177758.91,
+    1569761.62,
+    5178121.09
+   ]
+  },
+  {
+   "id": "BX24_500_034025",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034025.tiff",
+   "checksum": "1220b91be7a8a369a3d7e72885af0ce56a89cb00f5a54370933fec00779de1f25689",
+   "bounds": [
+    1569758.38,
+    5177758.93,
+    1570001.61,
+    5178121.08
+   ]
+  },
+  {
+   "id": "BX24_500_034026",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034026.tiff",
+   "checksum": "122058e502b4f75848622f7fd44fe93a18241a0f2e1def1621423ac7a00a7426d6aa",
+   "bounds": [
+    1569998.4,
+    5177758.93,
+    1570241.6,
+    5178121.07
+   ]
+  },
+  {
+   "id": "BX24_500_034027",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034027.tiff",
+   "checksum": "122067f9a4922c59e46aa212592269a3653c749ca0d6d14c110b4fa56e4b13051704",
+   "bounds": [
+    1570238.4,
+    5177758.94,
+    1570481.58,
+    5178121.06
+   ]
+  },
+  {
+   "id": "BX24_500_034028",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034028.tiff",
+   "checksum": "1220866fc31d66073217ff9d23f5209378ec4c8af731ca30eb8ce8d00f7ec4673d8a",
+   "bounds": [
+    1570478.42,
+    5177758.95,
+    1570721.57,
+    5178121.05
+   ]
+  },
+  {
+   "id": "BX24_500_034029",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034029.tiff",
+   "checksum": "12209d348be0abfa8016d79951ca02ad98f5193b6272dc39234d67b3d63561029d64",
+   "bounds": [
+    1570718.43,
+    5177758.96,
+    1570961.56,
+    5178121.04
+   ]
+  },
+  {
+   "id": "BX24_500_034030",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_034030.tiff",
+   "checksum": "1220cb5b2a06f73e52bee9b6a8431ccd5dadbea3c011936f8a61ee781820db28baa5",
+   "bounds": [
+    1570958.44,
+    5177758.97,
+    1571201.54,
+    5178121.03
+   ]
+  },
+  {
+   "id": "BX24_500_035013",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035013.tiff",
+   "checksum": "1220d349846ceb19caefb3fff547ad9c82c94170285775048a4c40844d16031cd2e8",
+   "bounds": [
+    1566878.22,
+    5177398.82,
+    1567121.76,
+    5177761.18
+   ]
+  },
+  {
+   "id": "BX24_500_035014",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035014.tiff",
+   "checksum": "122024c36eebc7fe62de4b1546bf7774e52116f6824464ffbf48c7de60cd8a4c9f4c",
+   "bounds": [
+    1567118.24,
+    5177398.83,
+    1567361.75,
+    5177761.17
+   ]
+  },
+  {
+   "id": "BX24_500_035015",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035015.tiff",
+   "checksum": "1220751cfb389aaef09da591060920bf9567a63cd3fe43729cf27681a5300eab875b",
+   "bounds": [
+    1567358.25,
+    5177398.84,
+    1567601.73,
+    5177761.16
+   ]
+  },
+  {
+   "id": "BX24_500_035016",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035016.tiff",
+   "checksum": "1220e856accbbbe66214aac626de517bcc5d962cfc55df8565ef7a5b82258a74caa7",
+   "bounds": [
+    1567598.26,
+    5177398.84,
+    1567841.72,
+    5177761.15
+   ]
+  },
+  {
+   "id": "BX24_500_035017",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035017.tiff",
+   "checksum": "12201a1d883cc85a252f9280a61f6f8a5468ff384a659fe4196096435798ea11d2af",
+   "bounds": [
+    1567838.27,
+    5177398.85,
+    1568081.71,
+    5177761.15
+   ]
+  },
+  {
+   "id": "BX24_500_035018",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035018.tiff",
+   "checksum": "1220584f86c9ace33c2b07f2fd373ca6e3b47ef4b98a53a7594a3bf3550a2b3a9419",
+   "bounds": [
+    1568078.29,
+    5177398.87,
+    1568321.7,
+    5177761.13
+   ]
+  },
+  {
+   "id": "BX24_500_035019",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035019.tiff",
+   "checksum": "12207a588a4b4226714737c7980d08a3897a778c3ce9f7846227f8ed0cfc1784a254",
+   "bounds": [
+    1568318.3,
+    5177398.87,
+    1568561.69,
+    5177761.13
+   ]
+  },
+  {
+   "id": "BX24_500_035020",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035020.tiff",
+   "checksum": "1220e204a4bfea6909b579c5b6b8af0f79d8aec70e3e8fde901f31f0cb34c71132aa",
+   "bounds": [
+    1568558.31,
+    5177398.88,
+    1568801.67,
+    5177761.12
+   ]
+  },
+  {
+   "id": "BX24_500_035021",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035021.tiff",
+   "checksum": "1220334ec57b8a0ee67b49d43fac526fae9deb480cef85b36961b9b43cd713c7e889",
+   "bounds": [
+    1568798.33,
+    5177398.89,
+    1569041.66,
+    5177761.11
+   ]
+  },
+  {
+   "id": "BX24_500_035022",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035022.tiff",
+   "checksum": "12207c74fa1de8123ab079b6f4e85071cf08aaec4cb6fe37f396c8193924a3897506",
+   "bounds": [
+    1569038.34,
+    5177398.9,
+    1569281.64,
+    5177761.1
+   ]
+  },
+  {
+   "id": "BX24_500_035023",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035023.tiff",
+   "checksum": "12209074e620a3d1301afdf9d2959ba5634b1f26dbed87a40e22c65544a333a91c15",
+   "bounds": [
+    1569278.35,
+    5177398.91,
+    1569521.63,
+    5177761.1
+   ]
+  },
+  {
+   "id": "BX24_500_035024",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035024.tiff",
+   "checksum": "122068adb33879dea32603fd9bc185d462241ec5c57723f3f116a2d2839c1c64f5fc",
+   "bounds": [
+    1569518.37,
+    5177398.91,
+    1569761.62,
+    5177761.08
+   ]
+  },
+  {
+   "id": "BX24_500_035025",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035025.tiff",
+   "checksum": "1220266a05fabca5b40e4eaf4c25000771f2dc1174f71ac4474c011aea63e6521bb8",
+   "bounds": [
+    1569758.38,
+    5177398.92,
+    1570001.61,
+    5177761.07
+   ]
+  },
+  {
+   "id": "BX24_500_035026",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035026.tiff",
+   "checksum": "1220f11a00f1083edf158c563bf4dc68c7347d1c36af174bf195645ada5f05233506",
+   "bounds": [
+    1569998.4,
+    5177398.93,
+    1570241.59,
+    5177761.07
+   ]
+  },
+  {
+   "id": "BX24_500_035027",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035027.tiff",
+   "checksum": "1220027138ef295cdb52fd661e826edc64bee2e050974cbf50ea583fa52e4c71578f",
+   "bounds": [
+    1570238.4,
+    5177398.95,
+    1570481.58,
+    5177761.05
+   ]
+  },
+  {
+   "id": "BX24_500_035028",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035028.tiff",
+   "checksum": "1220c2b53c224200c407907b1848c868b3b7d869ec78d5d95e39199642ee84b8eed9",
+   "bounds": [
+    1570478.41,
+    5177398.95,
+    1570721.57,
+    5177761.05
+   ]
+  },
+  {
+   "id": "BX24_500_035029",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035029.tiff",
+   "checksum": "12201c5226e2320008d638f2f9d6f5f964ee4441a79a6f3ab0fa3d845e17c17b3058",
+   "bounds": [
+    1570718.43,
+    5177398.96,
+    1570961.56,
+    5177761.05
+   ]
+  },
+  {
+   "id": "BX24_500_035030",
+   "href": "s3://nz-imagery/canterbury/christchurch_2020-2021_0.075m/rgb/2193/BX24_500_035030.tiff",
+   "checksum": "12201416b91bdfc7b850466123e84558f6888f2df9a9dd00854b0116b78114fa1063",
+   "bounds": [
+    1570958.44,
+    5177398.97,
+    1571201.54,
+    5177761.04
+   ]
+  }
+ ]
+}

@@ -19,6 +19,7 @@ data/manifests/*
 !data/manifests/*.json
 !data/manifests/*.txt
 !data/manifests/*.geojson
+!data/manifests/*.geojson.gz
 
 # Experiment tracking and checkpoints
 mlruns/

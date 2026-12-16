@@ -12,5 +12,6 @@
  "spatial_rel": "intersects (buildings crossing the AOI edge are included whole)",
  "count": 11956,
  "path": "data/raw/building_outlines_2026-12-16.geojson",
- "sha256": "685aa9a66762b26b2e3a4d3e6120afaf95a563915cf69d3082490a043466d5e2"
+ "sha256": "685aa9a66762b26b2e3a4d3e6120afaf95a563915cf69d3082490a043466d5e2",
+ "archive_path": "data/manifests/building_outlines_2026-12-16.geojson.gz"
 }

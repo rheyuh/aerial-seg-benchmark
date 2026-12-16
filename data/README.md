@@ -10,7 +10,7 @@
 | Imagery capture dates | 2020-12-14 to 2021-02-11 |
 | Imagery GSD | 0.075 m (confirmed from the GeoTIFF transform) |
 | Imagery bands | 4 × uint8: RGB + alpha |
-| Labels | LINZ NZ Building Outlines (layer 101290), via LINZ's ArcGIS Online copy; snapshot taken 2026-12-16 (`manifests/outlines.json`) |
+| Labels | LINZ NZ Building Outlines (layer 101290), via LINZ's ArcGIS Online copy; snapshot taken 2026-12-16 (`manifests/outlines.json`); committed copy in `manifests/building_outlines_2026-12-16.geojson.gz`, read with `/vsigzip/` |
 | Label count | 11,956 polygons intersecting the study area, all captured from the 2020-2021 imagery above |
 | Label rules | Smallest outline is exactly 10.0 m², which suggests a 10 m² minimum capture size; traced from the imagery, so likely roof outlines rather than ground footprints (to confirm in 2.3) |
 | Original CRS | NZGD2000 / NZTM 2000 (EPSG:2193) for both imagery and outlines; no reprojection needed |

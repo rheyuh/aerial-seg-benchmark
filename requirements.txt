@@ -8,6 +8,8 @@ geopandas==1.2.1
 shapely==2.2.0
 pycocotools==2.0.11
 mlflow==3.18.1
+pydantic==2.14.4
+PyYAML==6.0.5
 
 # Dev tools
 pytest==9.2.0

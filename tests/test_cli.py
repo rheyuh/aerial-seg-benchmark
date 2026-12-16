@@ -10,7 +10,16 @@ def test_help_lists_all_commands() -> None:
     out = subprocess.run(
         [sys.executable, "-m", "bench.cli", "--help"], check=True, capture_output=True, text=True
     ).stdout
-    for name in ("manifest", "verify-imagery", "prepare", "train", "predict", "evaluate", "report"):
+    for name in (
+        "manifest",
+        "verify-imagery",
+        "outlines",
+        "prepare",
+        "train",
+        "predict",
+        "evaluate",
+        "report",
+    ):
         assert name in out
 
 

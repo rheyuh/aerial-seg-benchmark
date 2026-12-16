@@ -37,7 +37,7 @@ def test_unknown_key_raises(tmp_path: Path) -> None:
 
 
 def test_unknown_model_raises(tmp_path: Path) -> None:
-    text = VALID_EXPERIMENT.replace("model: yolo", "model: detr")
+    text = VALID_EXPERIMENT.replace("model: yolo", "model: maskrcnn")
     with pytest.raises(ValidationError, match="model"):
         load_config(write(tmp_path, text), ExperimentConfig)
 
@@ -67,8 +67,8 @@ crs: EPSG:2193
 aoi_bounds: [1567000, 5177500, 1571000, 5180500]
 imagery_collection: https://example.com/imagery/collection.json
 outlines_layer: https://example.com/arcgis/rest/services/B/FeatureServer/0
-tile_size: 512
-tile_overlap: 64
+target_gsd: 0.15
+tile_size: 640
 """
 
 
@@ -84,7 +84,8 @@ def test_repo_data_config_is_valid() -> None:
 @pytest.mark.parametrize(
     ("old", "new", "field"),
     [
-        ("tile_overlap: 64", "tile_overlap: -1", "tile_overlap"),
+        ("target_gsd: 0.15", "target_gsd: 0", "target_gsd"),
+        ("tile_size: 640", "tile_size: 640\ntile_overlap: 64", "tile_overlap"),  # removed field
         ("EPSG:2193", "EPSG:4326", "not a projected CRS"),  # degrees
         ("EPSG:2193", "EPSG:2227", "expected metres"),  # US survey feet
         ("[1567000, 5177500, 1571000, 5180500]", "[1571000, 5177500, 1567000, 5180500]", "xmin"),

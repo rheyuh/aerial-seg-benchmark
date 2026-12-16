@@ -27,8 +27,10 @@ class DataConfig(StrictModel):
     )
     imagery_collection: str = Field(description="HTTPS URL of the imagery STAC collection.json")
     outlines_layer: str = Field(description="HTTPS URL of the building outlines ArcGIS layer")
-    tile_size: int = Field(gt=0, description="Tile edge length in pixels")
-    tile_overlap: int = Field(ge=0, description="Overlap in pixels, used at inference only")
+    target_gsd: float = Field(
+        gt=0, description="Working pixel size in metres (tiles are read at this)"
+    )
+    tile_size: int = Field(gt=0, description="Tile edge length in pixels; tiles never overlap")
     notes: str = ""
 
     @field_validator("crs")
@@ -71,7 +73,7 @@ class ExperimentConfig(StrictModel):
     """One experiment = one config file (train, predict and evaluate)."""
 
     name: str
-    model: Literal["yolo", "maskrcnn", "sam", "unet"]
+    model: Literal["yolo", "sam"]
     seed: int
     label_budget: float = Field(gt=0, le=1, description="Fraction of training labels used")
     data_manifest: Path = Field(description="Manifest file whose hash is logged with the run")

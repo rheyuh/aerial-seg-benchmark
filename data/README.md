@@ -10,9 +10,12 @@
 | Imagery capture dates | 2020-12-14 to 2021-02-11 |
 | Imagery GSD | 0.075 m (confirmed from the GeoTIFF transform) |
 | Imagery bands | 4 × uint8: RGB + alpha |
+| Working resolution | **0.15 m**: 2 × 2 mean (rounded half up) of the lossless native 0.075 m pixels. COG overviews are not used (lossy WebP, resampling method unrecorded) |
+| Tiles | 640 × 640 px (96 m), no overlap, laid from the study area's south-west corner; full tiles only: 41 × 31 = 1,271. The tile grid lines up exactly with the source pixel grid |
+| Labels per tile | Outlines clipped to each tile, split into single polygons, fragments < 10 m² dropped |
 | Labels | LINZ NZ Building Outlines (layer 101290), via LINZ's ArcGIS Online copy; snapshot taken 2026-12-16 (`manifests/outlines.json`); committed copy in `manifests/building_outlines_2026-12-16.geojson.gz`, read with `/vsigzip/` |
 | Label count | 11,956 polygons intersecting the study area, all captured from the 2020-2021 imagery above |
-| Label rules | Smallest outline is exactly 10.0 m², which suggests a 10 m² minimum capture size; traced from the imagery, so likely roof outlines rather than ground footprints (to confirm in 2.3) |
+| Label rules | Smallest outline is exactly 10.0 m², which suggests a 10 m² minimum capture size; outlines follow roof edges (checked visually on sample tiles in 2.3) |
 | Original CRS | NZGD2000 / NZTM 2000 (EPSG:2193) for both imagery and outlines; no reprojection needed |
 | Working CRS | EPSG:2193, metres |
 | Source | [LINZ Data Service](https://data.linz.govt.nz/), [LINZ imagery on AWS](https://registry.opendata.aws/nz-imagery/) |
@@ -50,7 +53,7 @@ Shortlist considered in issue #5:
 - **Imagery year matches labels:** 99.8% of Christchurch outlines (100% inside the study area) were captured from the 2020-2021 imagery, so that capture is used instead of 2023.
 - **Not a draft layer:** the collection metadata has `linz:lifecycle: completed`.
 - **Snapshot quality:** 0 invalid or empty geometries; building area median 136 m², 95th percentile 719 m², max 33,806 m².
-- **Still to check in 2.3:** visual alignment of outlines with roofs on a sample of tiles.
+- **Alignment (2.3):** on sample tiles, outlines sit on roof edges within about one 0.15 m pixel, and tiles that span two source sheets show no seam.
 
 ## Layout
 

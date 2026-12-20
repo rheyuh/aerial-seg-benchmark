@@ -165,8 +165,12 @@ def cmd_export_yolo(args: argparse.Namespace) -> int:
 
 
 def cmd_train(args: argparse.Namespace) -> int:
+    from bench.models.yolo import fit
+
     cfg = load_config(args.config, ExperimentConfig)
-    raise NotImplementedError(f"train is not implemented yet (Tasks 5-7); config ok: {cfg.name}")
+    best = fit(cfg, args.dataset, args.runs_dir)
+    print(f"Best checkpoint (chosen on val): {best}")
+    return 0
 
 
 def cmd_predict(args: argparse.Namespace) -> int:
@@ -175,8 +179,22 @@ def cmd_predict(args: argparse.Namespace) -> int:
 
 
 def cmd_evaluate(args: argparse.Namespace) -> int:
+    from bench.models.yolo import evaluate
+    from bench.tracking import git_state
+
     cfg = load_config(args.config, ExperimentConfig)
-    raise NotImplementedError(f"evaluate is not implemented yet (Task 4); config ok: {cfg.name}")
+    out_dir = args.out or Path("results") / cfg.name
+    if out_dir.exists():
+        raise FileExistsError(f"{out_dir} exists; the test set is scored once per run")
+    out_dir.mkdir(parents=True)
+    path = evaluate(cfg, args.weights, args.dataset, out_dir)
+    commit, dirty = git_state()
+    result = json.loads(path.read_text())
+    result.update({"git_commit": commit, "git_dirty": dirty})
+    path.write_text(json.dumps(result, indent=1) + "\n")
+    print(json.dumps({k: result[k] for k in ("mask", "box")}, indent=1))
+    print(f"Wrote {path}")
+    return 0
 
 
 def cmd_report(args: argparse.Namespace) -> int:
@@ -192,9 +210,9 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str, bool]] = {
     "verify-tiles": (cmd_verify_tiles, "Check a tile dataset copy against tileset.json", True),
     "qa-tiles": (cmd_qa_tiles, "Write tile dataset QA summary and overlay images", True),
     "export-yolo": (cmd_export_yolo, "Split tiles by column and write a YOLO-seg dataset", True),
-    "train": (cmd_train, "Train a model for one experiment config", True),
+    "train": (cmd_train, "Train YOLO-seg for one experiment config", True),
     "predict": (cmd_predict, "Predict on test tiles and write COCO JSON", True),
-    "evaluate": (cmd_evaluate, "Score predictions and write results/<run_id>/metrics.json", True),
+    "evaluate": (cmd_evaluate, "Score a checkpoint once on the test split", True),
     "report": (cmd_report, "Aggregate results/ into tables and figures", False),
 }
 
@@ -216,6 +234,19 @@ def build_parser() -> argparse.ArgumentParser:
         )
     sub.choices["export-yolo"].add_argument(
         "--out", type=Path, default=None, help="Dataset folder (default: <processed-dir>/yolo)"
+    )
+    for name in ("train", "evaluate"):
+        sub.choices[name].add_argument(
+            "--dataset", type=Path, required=True, help="dataset.yaml written by export-yolo"
+        )
+    sub.choices["train"].add_argument(
+        "--runs-dir", type=Path, required=True, help="Ultralytics project folder for the run"
+    )
+    sub.choices["evaluate"].add_argument(
+        "--weights", type=Path, required=True, help="Checkpoint to score, e.g. best.pt"
+    )
+    sub.choices["evaluate"].add_argument(
+        "--out", type=Path, default=None, help="Results folder (default: results/<config name>)"
     )
     for name in ("prepare", "verify-tiles", "qa-tiles", "export-yolo"):
         sub.choices[name].add_argument(

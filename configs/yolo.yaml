@@ -1,0 +1,16 @@
+name: yolo11n-seg-full
+model: yolo
+seed: 0
+label_budget: 1.0
+data_manifest: data/manifests/tileset.json
+params:
+  weights: yolo11n-seg.pt # COCO-pretrained nano segmentation model
+  epochs: 30
+  patience: 10 # stop early if val mask mAP has not improved for 10 epochs
+  imgsz: 640 # same as the tile size, so tiles are not resized
+  batch: 16
+  workers: 2 # Colab has 2 CPU cores
+  flipud: 0.5 # aerial views have no "up", so vertical flips are valid augmentation
+notes: >-
+  Single headline run. Hypothesis: a COCO-pretrained nano model fine-tuned on ~840 tiles finds
+  most suburban houses (mask AP50 > 0.6) but misses small sheds and merges terraced buildings.

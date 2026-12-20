@@ -34,6 +34,15 @@ def test_processed_dir_override() -> None:
     assert build_parser().parse_args(["qa-tiles", "--config", "c.yaml"]).sample == 6
 
 
+def test_train_and_evaluate_need_dataset() -> None:
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(["train", "--config", "c.yaml", "--runs-dir", "runs"])
+    args = build_parser().parse_args(
+        ["evaluate", "--config", "c.yaml", "--dataset", "d.yaml", "--weights", "best.pt"]
+    )
+    assert args.out is None  # defaults to results/<config name>
+
+
 def test_export_yolo_options() -> None:
     args = build_parser().parse_args(
         ["export-yolo", "--config", "c.yaml", "--processed-dir", "/content/processed"]

@@ -55,6 +55,14 @@ Shortlist considered in issue #5:
 - **Snapshot quality:** 0 invalid or empty geometries; building area median 136 m², 95th percentile 719 m², max 33,806 m².
 - **Alignment (2.3):** on sample tiles, outlines sit on roof edges within about one 0.15 m pixel, and tiles that span two source sheets show no seam.
 
+## Tile dataset (2.3)
+
+Built once on Colab (CPU runtime) with `notebooks/colab_prepare.ipynb`; stored as `MyDrive/aerial-seg-benchmark/processed.zip` (906 MB). `data/manifests/tileset.json` pins every file by sha256, plus the hashes of the imagery and outlines manifests it was built from. Check any copy with `python -m bench.cli verify-tiles --config configs/data.yaml --processed-dir <dir>`.
+
+- **Reproducible:** re-running `prepare` reproduces identical bytes, and a tile rebuilt on macOS matched the Colab build exactly.
+- **QA summary** (`results/data_qa/summary.json`): 1,271 tiles, 0 with missing imagery; 11,671 unique buildings (285 of 11,956 lost to the trimmed edge strips and < 10 m² fragments) as 14,847 label pieces, so about 1 in 4 buildings is cut by a tile edge; 126 tiles (9.9%) have no buildings, mostly Hagley Park; buildings per tile median 10, 95th percentile 28, max 36; buildings cover 24% of the area.
+- **Overlays** (`results/data_qa/*.jpg`): outlines sit on roof edges. The busiest tile, `c31_r07`, shows the main label issue: dense infill with 2–3 clear missing labels among ~36 buildings (e.g. a house with patched roofs), unlabelled small sheds (allowed by LINZ's "may include garages and large sheds" rule), and one outline over tree canopy. Measured properly in 3.3.
+
 ## Layout
 
 - `raw/`: building outline snapshots (git-ignored); imagery is read remotely, never stored here

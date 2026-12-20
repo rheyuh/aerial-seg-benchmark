@@ -1,0 +1,23 @@
+{
+ "n_tiles": 1271,
+ "n_tiles_partial_imagery": 0,
+ "min_valid_frac": 1.0,
+ "n_tiles_without_buildings": 126,
+ "buildings_per_tile": {
+  "p05": 0.0,
+  "median": 10.0,
+  "p95": 28.0,
+  "max": 36.0
+ },
+ "n_label_pieces": 14847,
+ "n_unique_buildings": 11671,
+ "label_area_m2": 2801952.8,
+ "overlay_tiles": [
+  "c31_r07",
+  "c00_r02",
+  "c12_r26",
+  "c16_r08",
+  "c30_r19",
+  "c35_r15"
+ ]
+}

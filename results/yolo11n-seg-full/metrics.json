@@ -1,0 +1,29 @@
+{
+ "run": "yolo11n-seg-full",
+ "split": "test",
+ "weights": "/content/drive/MyDrive/aerial-seg-benchmark/runs/yolo11n-seg-full/weights/best.pt",
+ "ultralytics": "8.4.250",
+ "imgsz": 640,
+ "mask": {
+  "map50": 0.7744,
+  "map50_95": 0.3949,
+  "precision": 0.7704,
+  "recall": 0.7064,
+  "f1": 0.737
+ },
+ "box": {
+  "map50": 0.7849,
+  "map50_95": 0.4542,
+  "precision": 0.7726,
+  "recall": 0.7098,
+  "f1": 0.7399
+ },
+ "speed_ms_per_tile": {
+  "preprocess": 3.52,
+  "inference": 6.72,
+  "loss": 0.01,
+  "postprocess": 5.19
+ },
+ "git_commit": "65180f0b9c4eb4ce0c66a0ac560652d35ac2227a",
+ "git_dirty": false
+}

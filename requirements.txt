@@ -1,4 +1,4 @@
-# Core dependencies, pinned. Model-specific packages (ultralytics, SAM2, smp) are added in their own tasks.
+# Core dependencies, pinned.
 # On a CUDA training machine, install torch/torchvision from the PyTorch CUDA index first, same versions.
 torch==2.15.0
 torchvision==0.29.2
@@ -12,6 +12,7 @@ mlflow==3.18.1
 pydantic==2.14.4
 PyYAML==6.0.5
 pillow==13.0.0
+ultralytics==8.4.250
 
 # Dev tools
 pytest==9.2.0

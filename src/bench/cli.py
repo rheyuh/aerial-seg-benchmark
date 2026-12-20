@@ -197,6 +197,32 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_figures(args: argparse.Namespace) -> int:
+    from bench.eval.figures import make_figures
+
+    cfg = load_config(args.config, ExperimentConfig)
+    data_cfg = load_config(args.data_config, DataConfig)
+    out = args.out or Path("results") / cfg.name / "figures"
+    summary = make_figures(
+        args.weights,
+        args.dataset,
+        data_cfg.target_gsd,
+        args.conf,
+        cfg.params.get("imgsz", 640),
+        args.large_m2,
+        out,
+    )
+    for split, groups in summary["by_tile_type"].items():
+        for name, g in groups.items():
+            print(
+                f"{split:>4} {name:>5}: {g['tiles']:>3} tiles ({g['share_of_tiles']:.0%}), "
+                f"P {g['precision']:.3f} R {g['recall']:.3f} F1 {g['f1']:.3f}"
+            )
+    print(f"Examples: {summary['examples']}")
+    print(f"Wrote {out}")
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     raise NotImplementedError("report is not implemented yet (Task 10)")
 
@@ -213,6 +239,7 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str, bool]] = {
     "train": (cmd_train, "Train YOLO-seg for one experiment config", True),
     "predict": (cmd_predict, "Predict on test tiles and write COCO JSON", True),
     "evaluate": (cmd_evaluate, "Score a checkpoint once on the test split", True),
+    "figures": (cmd_figures, "Per-tile scores by tile type and README example images", True),
     "report": (cmd_report, "Aggregate results/ into tables and figures", False),
 }
 
@@ -235,10 +262,20 @@ def build_parser() -> argparse.ArgumentParser:
     sub.choices["export-yolo"].add_argument(
         "--out", type=Path, default=None, help="Dataset folder (default: <processed-dir>/yolo)"
     )
-    for name in ("train", "evaluate"):
+    for name in ("train", "evaluate", "figures"):
         sub.choices[name].add_argument(
             "--dataset", type=Path, required=True, help="dataset.yaml written by export-yolo"
         )
+    fig = sub.choices["figures"]
+    fig.add_argument("--weights", type=Path, required=True, help="Checkpoint, e.g. best.pt")
+    fig.add_argument("--data-config", type=Path, default=Path("configs/data.yaml"))
+    fig.add_argument("--conf", type=float, default=0.25, help="Confidence threshold")
+    fig.add_argument(
+        "--large-m2", type=float, default=300.0, help="Median building area for a 'large' tile"
+    )
+    fig.add_argument(
+        "--out", type=Path, default=None, help="Default: results/<config name>/figures"
+    )
     sub.choices["train"].add_argument(
         "--runs-dir", type=Path, required=True, help="Ultralytics project folder for the run"
     )

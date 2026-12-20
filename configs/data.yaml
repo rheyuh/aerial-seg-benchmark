@@ -6,6 +6,11 @@ crs: EPSG:2193 # NZGD2000 / NZTM 2000, metres
 aoi_bounds: [1567000, 5177500, 1571000, 5180500]
 imagery_collection: https://nz-imagery.s3.ap-southeast-2.amazonaws.com/canterbury/christchurch_2020-2021_0.075m/rgb/2193/collection.json
 outlines_layer: https://services.arcgis.com/xdsHIIxuCWByZiCB/ArcGIS/rest/services/LINZ_NZ_Building_Outlines/FeatureServer/0 # LINZ's own ArcGIS Online copy of layer 101290
-target_gsd: 0.15 # COG overview level 1 (2x native 0.075 m)
+target_gsd: 0.15 # 2 x 2 mean of native 0.075 m pixels (COG overviews are not used)
 tile_size: 640 # 96 m on the ground; no overlap
+# Spatial split by tile column (41 columns, c00-c40), inclusive ranges, west to east: ~66 / 15 / 20 %
+splits:
+  train: [0, 26]
+  val: [27, 32]
+  test: [33, 40]
 notes: Christchurch 0.075 m urban aerial photos (2020-2021) to match the NZ Building Outlines capture source.

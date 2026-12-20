@@ -10,6 +10,8 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pyproj import CRS
 
+SPLIT_NAMES = ("train", "val", "test")
+
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -31,6 +33,9 @@ class DataConfig(StrictModel):
         gt=0, description="Working pixel size in metres (tiles are read at this)"
     )
     tile_size: int = Field(gt=0, description="Tile edge length in pixels; tiles never overlap")
+    splits: dict[str, tuple[int, int]] = Field(
+        description="Tile-column range per split, inclusive, west to east: train, val, test"
+    )
     notes: str = ""
 
     @field_validator("crs")
@@ -52,6 +57,23 @@ class DataConfig(StrictModel):
         xmin, ymin, xmax, ymax = value
         if not (xmin < xmax and ymin < ymax):
             raise ValueError(f"aoi_bounds must be (xmin, ymin, xmax, ymax), got {value}")
+        return value
+
+    @field_validator("splits")
+    @classmethod
+    def splits_are_contiguous_blocks(
+        cls, value: dict[str, tuple[int, int]]
+    ) -> dict[str, tuple[int, int]]:
+        if list(value) != list(SPLIT_NAMES):
+            raise ValueError(f"splits must be {list(SPLIT_NAMES)} in that order, got {list(value)}")
+        expected_start = 0
+        for name, (first, last) in value.items():
+            if first != expected_start or last < first:
+                raise ValueError(
+                    f"splits.{name} = {[first, last]}: blocks must start at column 0, "
+                    "run west to east and leave no gaps or overlaps"
+                )
+            expected_start = last + 1
         return value
 
     @field_validator("imagery_collection")

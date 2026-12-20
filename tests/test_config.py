@@ -69,6 +69,10 @@ imagery_collection: https://example.com/imagery/collection.json
 outlines_layer: https://example.com/arcgis/rest/services/B/FeatureServer/0
 target_gsd: 0.15
 tile_size: 640
+splits:
+  train: [0, 26]
+  val: [27, 32]
+  test: [33, 40]
 """
 
 
@@ -91,6 +95,10 @@ def test_repo_data_config_is_valid() -> None:
         ("[1567000, 5177500, 1571000, 5180500]", "[1571000, 5177500, 1567000, 5180500]", "xmin"),
         ("https://example.com/imagery/collection.json", "s3://bucket/collection.json", "https"),
         ("services/B/FeatureServer/0", "services/B/MapServer/0", "FeatureServer"),
+        ("val: [27, 32]", "val: [28, 32]", "no gaps"),  # column 27 in no split
+        ("val: [27, 32]", "val: [26, 32]", "no gaps"),  # column 26 in two splits
+        ("train: [0, 26]", "train: [1, 26]", "column 0"),
+        ("  test: [33, 40]\n", "", "in that order"),  # missing split
     ],
 )
 def test_data_config_rejects_bad_values(tmp_path: Path, old: str, new: str, field: str) -> None:

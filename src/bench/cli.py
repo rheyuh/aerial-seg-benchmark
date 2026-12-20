@@ -147,6 +147,23 @@ def cmd_qa_tiles(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export_yolo(args: argparse.Namespace) -> int:
+    import geopandas as gpd
+
+    from bench.data.yolo import export_yolo
+
+    cfg = load_config(args.config, DataConfig)
+    src = processed_dir(args, cfg)
+    out = args.out or src / "yolo"
+    index = gpd.read_file(src / "tiles.geojson")
+    labels = gpd.read_file(src / "labels.geojson")
+    counts = export_yolo(src, index, labels, cfg.splits, cfg.target_gsd, cfg.tile_size, out)
+    for name, c in counts.items():
+        print(f"{name:>5}: {c['tiles']:>4} tiles, {c['buildings']:>5} buildings")
+    print(f"Wrote {out / 'dataset.yaml'}")
+    return 0
+
+
 def cmd_train(args: argparse.Namespace) -> int:
     cfg = load_config(args.config, ExperimentConfig)
     raise NotImplementedError(f"train is not implemented yet (Tasks 5-7); config ok: {cfg.name}")
@@ -174,6 +191,7 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str, bool]] = {
     "prepare": (cmd_prepare, "Tile imagery at the working GSD and clip labels to tiles", True),
     "verify-tiles": (cmd_verify_tiles, "Check a tile dataset copy against tileset.json", True),
     "qa-tiles": (cmd_qa_tiles, "Write tile dataset QA summary and overlay images", True),
+    "export-yolo": (cmd_export_yolo, "Split tiles by column and write a YOLO-seg dataset", True),
     "train": (cmd_train, "Train a model for one experiment config", True),
     "predict": (cmd_predict, "Predict on test tiles and write COCO JSON", True),
     "evaluate": (cmd_evaluate, "Score predictions and write results/<run_id>/metrics.json", True),
@@ -196,7 +214,10 @@ def build_parser() -> argparse.ArgumentParser:
         sub.choices[name].add_argument(
             "--force", action="store_true", help="Overwrite an existing manifest"
         )
-    for name in ("prepare", "verify-tiles", "qa-tiles"):
+    sub.choices["export-yolo"].add_argument(
+        "--out", type=Path, default=None, help="Dataset folder (default: <processed-dir>/yolo)"
+    )
+    for name in ("prepare", "verify-tiles", "qa-tiles", "export-yolo"):
         sub.choices[name].add_argument(
             "--processed-dir", type=Path, default=None, help="Override the config's processed_dir"
         )

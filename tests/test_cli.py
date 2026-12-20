@@ -32,3 +32,11 @@ def test_processed_dir_override() -> None:
     )
     assert str(args.processed_dir) == "/content/processed"
     assert build_parser().parse_args(["qa-tiles", "--config", "c.yaml"]).sample == 6
+
+
+def test_export_yolo_options() -> None:
+    args = build_parser().parse_args(
+        ["export-yolo", "--config", "c.yaml", "--processed-dir", "/content/processed"]
+    )
+    assert args.out is None  # defaults to <processed-dir>/yolo
+    assert str(args.processed_dir) == "/content/processed"

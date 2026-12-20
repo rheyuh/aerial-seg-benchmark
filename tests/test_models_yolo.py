@@ -24,6 +24,11 @@ def test_repo_config_builds_train_args() -> None:
     assert "weights" not in args
 
 
+def test_relative_runs_dir_is_made_absolute() -> None:
+    args = train_args(cfg(), Path("d.yaml"), Path("runs"))
+    assert Path(args["project"]).is_absolute()  # else Ultralytics writes to runs/segment/runs/
+
+
 def test_params_may_not_override_reserved_args() -> None:
     bad = cfg(params={"weights": "yolo11n-seg.pt", "seed": 1, "data": "x.yaml"})
     with pytest.raises(ValueError, match=r"\['data', 'seed'\]"):

@@ -31,7 +31,7 @@ def train_args(cfg: ExperimentConfig, dataset_yaml: Path, runs_dir: Path) -> dic
     return {
         **params,
         "data": str(dataset_yaml),
-        "project": str(runs_dir),
+        "project": str(runs_dir.resolve()),  # Ultralytics nests relative paths under runs/<task>/
         "name": cfg.name,
         "seed": cfg.seed,
         "deterministic": True,
@@ -85,7 +85,7 @@ def evaluate(cfg: ExperimentConfig, weights: Path, dataset_yaml: Path, out_dir: 
         data=str(dataset_yaml),
         split="test",
         imgsz=imgsz,
-        project=str(out_dir),
+        project=str(out_dir.resolve()),  # absolute, or Ultralytics nests it under runs/segment/
         name="test",
         exist_ok=False,
         plots=True,

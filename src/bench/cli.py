@@ -11,6 +11,13 @@ from bench.config import DataConfig, ExperimentConfig, load_config
 IMAGERY_MANIFEST = "imagery_tiles.json"
 AOI_FILE = "aoi.geojson"
 OUTLINES_MANIFEST = "outlines.json"
+TILESET_MANIFEST = "tileset.json"
+QA_DIR = Path("results/data_qa")
+
+
+def processed_dir(args: argparse.Namespace, cfg: DataConfig) -> Path:
+    """--processed-dir overrides the config (e.g. local disk on Colab)."""
+    return args.processed_dir or cfg.processed_dir
 
 
 def cmd_manifest(args: argparse.Namespace) -> int:
@@ -58,9 +65,12 @@ def cmd_prepare(args: argparse.Namespace) -> int:
 
     from bench.data.imagery import live_checksums, verify_checksums
     from bench.data.outlines import gunzip_sha256
+    from bench.data.tileset import build_tileset_manifest, compare
     from bench.data.tiling import tile_grid, tile_study_area
+    from bench.tracking import file_sha256
 
     cfg = load_config(args.config, DataConfig)
+    out_dir = processed_dir(args, cfg)
     manifest = json.loads((cfg.manifests_dir / IMAGERY_MANIFEST).read_text())
     verify_checksums(manifest, live_checksums(manifest))
 
@@ -74,14 +84,66 @@ def cmd_prepare(args: argparse.Namespace) -> int:
     if args.limit:
         specs = specs[: args.limit]
     index, labels = tile_study_area(
-        specs, manifest["tiles"], outlines, cfg.target_gsd, cfg.processed_dir, cfg.crs
+        specs, manifest["tiles"], outlines, cfg.target_gsd, out_dir, cfg.crs
     )
-    index.to_file(cfg.processed_dir / "tiles.geojson", driver="GeoJSON")
-    labels.to_file(cfg.processed_dir / "labels.geojson", driver="GeoJSON")
+    index.to_file(out_dir / "tiles.geojson", driver="GeoJSON")
+    labels.to_file(out_dir / "labels.geojson", driver="GeoJSON")
     print(
-        f"Wrote {len(index)} tiles and {len(labels)} labels to {cfg.processed_dir} "
+        f"Wrote {len(index)} tiles and {len(labels)} labels to {out_dir} "
         f"({(index['valid_frac'] < 1).sum()} tiles with some missing imagery)"
     )
+    if args.limit:
+        print("Smoke test (--limit): tile manifest not written")
+        return 0
+
+    tileset = build_tileset_manifest(
+        out_dir,
+        {
+            "imagery_manifest_sha256": file_sha256(cfg.manifests_dir / IMAGERY_MANIFEST),
+            "outlines_sha256": outlines_entry["sha256"],
+            "target_gsd": cfg.target_gsd,
+            "tile_size": cfg.tile_size,
+            "aoi_bounds": list(cfg.aoi_bounds),
+            "crs": cfg.crs,
+        },
+    )
+    out = cfg.manifests_dir / TILESET_MANIFEST
+    if out.exists() and not args.force:
+        compare(json.loads(out.read_text())["files"], tileset["files"])
+        print(f"All {tileset['n_tiles']} tiles match {out} exactly (reproduced)")
+    else:
+        out.write_text(json.dumps(tileset, indent=1) + "\n")
+        print(f"Wrote {out}; commit it to version this tile set")
+    return 0
+
+
+def cmd_verify_tiles(args: argparse.Namespace) -> int:
+    from bench.data.tileset import verify_tileset
+
+    cfg = load_config(args.config, DataConfig)
+    out_dir = processed_dir(args, cfg)
+    manifest = json.loads((cfg.manifests_dir / TILESET_MANIFEST).read_text())
+    verify_tileset(out_dir, manifest)
+    print(f"All {manifest['n_tiles']} tiles in {out_dir} match {TILESET_MANIFEST}")
+    return 0
+
+
+def cmd_qa_tiles(args: argparse.Namespace) -> int:
+    import geopandas as gpd
+
+    from bench.data.qa import pick_sample, summarize, write_overlays
+
+    cfg = load_config(args.config, DataConfig)
+    out_dir = processed_dir(args, cfg)
+    index = gpd.read_file(out_dir / "tiles.geojson")
+    labels = gpd.read_file(out_dir / "labels.geojson")
+    summary = summarize(index, labels)
+    sample = pick_sample(index, args.sample, args.seed)
+    summary["overlay_tiles"] = sample
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    paths = write_overlays(out_dir, index, labels, sample, cfg.target_gsd, args.out)
+    print(f"Wrote {args.out / 'summary.json'} and {len(paths)} overlays")
     return 0
 
 
@@ -110,6 +172,8 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str, bool]] = {
     "verify-imagery": (cmd_verify_imagery, "Check live imagery checksums match the manifest", True),
     "outlines": (cmd_outlines, "Download a dated snapshot of building outlines", True),
     "prepare": (cmd_prepare, "Tile imagery at the working GSD and clip labels to tiles", True),
+    "verify-tiles": (cmd_verify_tiles, "Check a tile dataset copy against tileset.json", True),
+    "qa-tiles": (cmd_qa_tiles, "Write tile dataset QA summary and overlay images", True),
     "train": (cmd_train, "Train a model for one experiment config", True),
     "predict": (cmd_predict, "Predict on test tiles and write COCO JSON", True),
     "evaluate": (cmd_evaluate, "Score predictions and write results/<run_id>/metrics.json", True),
@@ -128,10 +192,18 @@ def build_parser() -> argparse.ArgumentParser:
     sub.choices["prepare"].add_argument(
         "--limit", type=int, default=0, help="Only the first N tiles (smoke test)"
     )
-    for name in ("manifest", "outlines"):
+    for name in ("manifest", "outlines", "prepare"):
         sub.choices[name].add_argument(
             "--force", action="store_true", help="Overwrite an existing manifest"
         )
+    for name in ("prepare", "verify-tiles", "qa-tiles"):
+        sub.choices[name].add_argument(
+            "--processed-dir", type=Path, default=None, help="Override the config's processed_dir"
+        )
+    qa = sub.choices["qa-tiles"]
+    qa.add_argument("--sample", type=int, default=6, help="Number of overlay images")
+    qa.add_argument("--seed", type=int, default=0, help="Seed for picking overlay tiles")
+    qa.add_argument("--out", type=Path, default=QA_DIR, help="Where to write the QA outputs")
     return parser
 
 

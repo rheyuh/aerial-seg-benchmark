@@ -10,16 +10,8 @@ def test_help_lists_all_commands() -> None:
     out = subprocess.run(
         [sys.executable, "-m", "bench.cli", "--help"], check=True, capture_output=True, text=True
     ).stdout
-    for name in (
-        "manifest",
-        "verify-imagery",
-        "outlines",
-        "prepare",
-        "train",
-        "predict",
-        "evaluate",
-        "report",
-    ):
+    assert {"prepare", "train", "predict", "evaluate", "report"} <= COMMANDS.keys()
+    for name in COMMANDS:
         assert name in out
 
 
@@ -32,3 +24,11 @@ def test_config_required(name: str) -> None:
 def test_report_takes_no_config() -> None:
     args = build_parser().parse_args(["report"])
     assert args.command == "report"
+
+
+def test_processed_dir_override() -> None:
+    args = build_parser().parse_args(
+        ["prepare", "--config", "c.yaml", "--processed-dir", "/content/processed"]
+    )
+    assert str(args.processed_dir) == "/content/processed"
+    assert build_parser().parse_args(["qa-tiles", "--config", "c.yaml"]).sample == 6

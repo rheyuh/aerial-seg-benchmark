@@ -1,0 +1,106 @@
+{
+ "conf": 0.25,
+ "iou": 0.5,
+ "large_m2": 300.0,
+ "note": "Pooled over tiles at one confidence; headline metrics are in metrics.json",
+ "by_tile_type": {
+  "test": {
+   "all": {
+    "tiles": 248,
+    "share_of_tiles": 1.0,
+    "labels": 2316,
+    "tp": 1670,
+    "fp": 715,
+    "fn": 646,
+    "precision": 0.7002,
+    "recall": 0.7211,
+    "f1": 0.7105
+   },
+   "small": {
+    "tiles": 154,
+    "share_of_tiles": 0.621,
+    "labels": 1843,
+    "tp": 1373,
+    "fp": 480,
+    "fn": 470,
+    "precision": 0.741,
+    "recall": 0.745,
+    "f1": 0.743
+   },
+   "large": {
+    "tiles": 88,
+    "share_of_tiles": 0.355,
+    "labels": 473,
+    "tp": 297,
+    "fp": 233,
+    "fn": 176,
+    "precision": 0.5604,
+    "recall": 0.6279,
+    "f1": 0.5922
+   },
+   "empty": {
+    "tiles": 6,
+    "share_of_tiles": 0.024,
+    "labels": 0,
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "val": {
+   "all": {
+    "tiles": 186,
+    "share_of_tiles": 1.0,
+    "labels": 2346,
+    "tp": 1914,
+    "fp": 577,
+    "fn": 432,
+    "precision": 0.7684,
+    "recall": 0.8159,
+    "f1": 0.7914
+   },
+   "small": {
+    "tiles": 138,
+    "share_of_tiles": 0.742,
+    "labels": 2194,
+    "tp": 1818,
+    "fp": 470,
+    "fn": 376,
+    "precision": 0.7946,
+    "recall": 0.8286,
+    "f1": 0.8112
+   },
+   "large": {
+    "tiles": 35,
+    "share_of_tiles": 0.188,
+    "labels": 152,
+    "tp": 96,
+    "fp": 99,
+    "fn": 56,
+    "precision": 0.4923,
+    "recall": 0.6316,
+    "f1": 0.5533
+   },
+   "empty": {
+    "tiles": 13,
+    "share_of_tiles": 0.07,
+    "labels": 0,
+    "tp": 0,
+    "fp": 8,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  }
+ },
+ "examples": {
+  "good_small": "c33_r06",
+  "good_large": "c33_r19",
+  "missed": "c39_r29",
+  "false_positive": "c33_r04"
+ }
+}

@@ -2,8 +2,6 @@
 
 **Question:** how well does a small, off-the-shelf segmentation model, fine-tuned once on public data, outline buildings in an area of Christchurch it has never seen? And when it fails, why?
 
-**Answer, in short:** on a held-out eastern block, the model reaches a mask mAP50 of **0.77** and F1 of **0.74** after 19 minutes of training on a free Colab GPU. Most outlines are good. The errors come mostly from roofs that touch each other. On the test block it makes about as many mistakes per tile as on validation, but the test tiles hold fewer buildings, so each mistake costs more of the score.
-
 ## Data
 
 - **Imagery:** [LINZ Christchurch 0.075 m Urban Aerial Photos (2020–2021)](https://data.linz.govt.nz/), read remotely from the public LINZ S3 bucket. Each source file is checked against its published checksum.

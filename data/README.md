@@ -61,7 +61,7 @@ Built once on Colab (CPU runtime) with `notebooks/colab_prepare.ipynb`; stored a
 
 - **Reproducible:** re-running `prepare` reproduces identical bytes, and a tile rebuilt on macOS matched the Colab build exactly.
 - **QA summary** (`results/data_qa/summary.json`): 1,271 tiles, 0 with missing imagery; 11,671 unique buildings (285 of 11,956 lost to the trimmed edge strips and < 10 m² fragments) as 14,847 label pieces, so about 1 in 4 buildings is cut by a tile edge; 126 tiles (9.9%) have no buildings, mostly Hagley Park; buildings per tile median 10, 95th percentile 28, max 36; buildings cover 24% of the area.
-- **Overlays** (`results/data_qa/*.jpg`): outlines sit on roof edges. The busiest tile, `c31_r07`, shows the main label issue: dense infill with 2–3 clear missing labels among ~36 buildings (e.g. a house with patched roofs), unlabelled small sheds (allowed by LINZ's "may include garages and large sheds" rule), and one outline over tree canopy. Measured properly in 3.3.
+- **Overlays** (`results/data_qa/*.jpg`): outlines sit on roof edges. The busiest tile, `c31_r07`, shows the main label issue: dense infill with 2–3 clear missing labels among ~36 buildings (e.g. a house with patched roofs), unlabelled small sheds (allowed by LINZ's "may include garages and large sheds" rule), and one outline over tree canopy. Measuring these gaps is listed under "Next steps" in the [main README](../README.md).
 
 ## Layout
 
